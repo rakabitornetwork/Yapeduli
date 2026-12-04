@@ -1,63 +1,81 @@
-<section id="tentang" class="relative -mt-px scroll-mt-16 bg-earth-50 py-16 sm:py-28">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section id="tentang" class="relative -mt-px scroll-mt-16 overflow-hidden bg-gradient-to-b from-earth-50 via-white to-earth-50 py-20 sm:py-32">
+    <div class="pointer-events-none absolute -top-32 -left-40 size-[34rem] rounded-full bg-forest-100/60 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute top-1/2 -right-48 size-[30rem] rounded-full bg-sun-300/15 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-            <p class="text-sm font-bold tracking-[0.2em] text-forest-600 uppercase">Tentang Kami</p>
-            <h2 class="mt-3 font-display text-[1.7rem] leading-tight font-semibold text-balance text-forest-950 sm:text-4xl">{{ $site['name'] }}</h2>
+            <div class="flex items-center justify-center gap-4 text-sun-600">
+                <span class="h-px w-10 bg-gradient-to-r from-transparent to-sun-500 sm:w-16"></span>
+                <p class="text-xs font-bold tracking-[0.3em] uppercase sm:text-sm">Tentang Kami</p>
+                <span class="h-px w-10 bg-gradient-to-l from-transparent to-sun-500 sm:w-16"></span>
+            </div>
+            <h2 class="mt-5 font-display text-[1.9rem] leading-[1.15] font-semibold text-balance text-forest-950 sm:text-5xl">{{ $site['name'] }}</h2>
             @if ($about['intro'])
-                <p class="mt-5 text-base leading-relaxed text-earth-800 sm:text-lg">{{ $about['intro'] }}</p>
+                <p class="mx-auto mt-6 max-w-2xl text-base leading-[1.8] text-earth-800 sm:text-lg">{{ $about['intro'] }}</p>
             @endif
+            <div class="mt-8 flex items-center justify-center gap-3 text-sun-500" aria-hidden="true">
+                <span class="size-1 rotate-45 bg-current"></span>
+                <span class="size-1.5 rotate-45 bg-current"></span>
+                <span class="size-1 rotate-45 bg-current"></span>
+            </div>
         </div>
 
         @if ($about['history'] || $about['vision'])
-            <div class="mt-10 grid gap-5 sm:mt-16 sm:gap-8 lg:grid-cols-5">
+            <div class="mt-12 grid gap-6 sm:mt-20 sm:gap-8 lg:grid-cols-5">
                 @if ($about['history'])
-                    <div @class(['rounded-3xl bg-white p-6 shadow-sm ring-1 ring-earth-200/60 sm:p-10', 'lg:col-span-3' => $about['vision'], 'lg:col-span-5' => ! $about['vision']])>
-                        <h3 class="flex items-center gap-3 text-xl font-bold text-forest-900">
-                            <span class="grid size-10 place-items-center rounded-xl bg-earth-100 text-earth-700"><x-icon name="clock" /></span>
-                            Sejarah Singkat
-                        </h3>
-                        <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-earth-800 sm:mt-6 sm:text-base">
+                    <article @class(['relative overflow-hidden rounded-[2rem] bg-white p-7 shadow-[0_30px_60px_-30px_rgba(26,56,36,0.25)] ring-1 ring-earth-200/70 sm:p-12', 'lg:col-span-3' => $about['vision'], 'lg:col-span-5' => ! $about['vision']])>
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sun-300 via-sun-500 to-sun-300"></div>
+                        <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Perjalanan Kami</p>
+                        <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-3xl">Sejarah Singkat</h3>
+                        <div class="mt-6 space-y-5 text-[15px] leading-[1.85] text-earth-800 sm:mt-8 sm:text-base">
                             @foreach (preg_split('/\R{2,}/', trim($about['history'])) as $paragraph)
-                                <p>{{ $paragraph }}</p>
+                                <p @class(['first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.85] first-letter:font-semibold first-letter:text-forest-700' => $loop->first])>{{ $paragraph }}</p>
                             @endforeach
                         </div>
-                    </div>
+                    </article>
                 @endif
 
                 @if ($about['vision'])
-                    <div @class(['relative overflow-hidden rounded-3xl bg-forest-900 p-6 text-white shadow-lg sm:p-10', 'lg:col-span-2' => $about['history'], 'lg:col-span-5' => ! $about['history']])>
-                        <div class="pointer-events-none absolute -right-16 -bottom-16 size-56 rounded-full bg-forest-600/40 blur-2xl"></div>
-                        <h3 class="relative flex items-center gap-3 text-xl font-bold">
-                            <span class="grid size-10 place-items-center rounded-xl bg-white/10 text-sun-300"><x-icon name="target" /></span>
-                            Visi
-                        </h3>
-                        <p class="relative mt-5 font-display text-lg leading-relaxed text-forest-50 sm:mt-6 sm:text-2xl">“{{ $about['vision'] }}”</p>
+                    <article @class(['relative isolate flex flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 p-7 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30 sm:p-12', 'lg:col-span-2' => $about['history'], 'lg:col-span-5' => ! $about['history']])>
+                        <div class="pointer-events-none absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-forest-500/30 blur-3xl"></div>
+                        <div class="pointer-events-none absolute -bottom-24 -left-16 -z-10 size-64 rounded-full bg-sun-400/10 blur-3xl"></div>
+                        <span class="pointer-events-none absolute top-2 right-6 -z-10 font-display text-[9rem] leading-none text-white/[0.06] select-none" aria-hidden="true">”</span>
+                        <div>
+                            <p class="text-xs font-bold tracking-[0.25em] text-sun-300 uppercase">Arah Perjuangan</p>
+                            <h3 class="mt-2 font-display text-2xl font-semibold sm:text-3xl">Visi</h3>
+                            <div class="mt-5 h-px w-16 bg-gradient-to-r from-sun-400 to-transparent"></div>
+                            <p class="mt-6 font-display text-lg leading-[1.6] text-forest-50 sm:text-2xl">“{{ $about['vision'] }}”</p>
+                        </div>
                         @if ($about['motto'])
-                            <p class="relative mt-6 border-t border-white/15 pt-5 text-xs font-bold tracking-wide text-sun-300 uppercase sm:mt-8 sm:pt-6 sm:text-sm">{{ $about['motto'] }}</p>
+                            <p class="mt-8 flex items-start gap-3 border-t border-white/15 pt-6 text-xs leading-relaxed font-bold tracking-[0.15em] text-sun-300 uppercase sm:text-[13px]">
+                                <x-icon name="leaf" class="mt-0.5 size-4 shrink-0" />
+                                {{ $about['motto'] }}
+                            </p>
                         @endif
-                    </div>
+                    </article>
                 @endif
             </div>
         @endif
 
         @if ($about['missions'])
             @php $collapsedMissionCount = 4; @endphp
-            <div class="mt-12 sm:mt-16" x-data="{ showAllMissions: false }">
-                <h3 class="flex items-center gap-3 text-xl font-bold text-forest-900">
-                    <span class="grid size-10 place-items-center rounded-xl bg-forest-100 text-forest-700"><x-icon name="flag" /></span>
-                    Misi
-                </h3>
-                <ol class="mt-5 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2">
+            <div class="mt-16 sm:mt-28" x-data="{ showAllMissions: false }">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Komitmen Kami</p>
+                    <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-4xl">Misi</h3>
+                </div>
+                <ol class="mt-8 grid gap-x-12 sm:mt-12 md:grid-cols-2">
                     @foreach ($about['missions'] as $mission)
-                        <li @class(['flex gap-3.5 rounded-2xl bg-white p-4 shadow-xs ring-1 ring-earth-200/60 sm:gap-4 sm:p-5', 'max-sm:hidden' => $loop->index >= $collapsedMissionCount])
+                        <li @class(['group flex gap-5 border-t border-earth-200 py-5 transition sm:gap-6 sm:py-7', 'max-sm:hidden' => $loop->index >= $collapsedMissionCount])
                             @if ($loop->index >= $collapsedMissionCount) :class="{ 'max-sm:hidden': ! showAllMissions }" @endif>
-                            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-forest-600 text-sm font-bold text-white sm:size-9">{{ $loop->iteration }}</span>
-                            <p class="text-[15px] leading-relaxed text-earth-800 sm:text-base">{{ $mission }}</p>
+                            <span class="w-9 shrink-0 font-display text-3xl leading-none font-semibold text-sun-500/80 tabular-nums sm:w-11 transition group-hover:text-sun-500 sm:text-4xl">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <p class="pt-0.5 text-[15px] leading-[1.75] text-earth-800 sm:text-base">{{ $mission }}</p>
                         </li>
                     @endforeach
                 </ol>
+                <div class="border-t border-earth-200"></div>
                 @if (count($about['missions']) > $collapsedMissionCount)
-                    <button type="button" @click="showAllMissions = ! showAllMissions" class="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-forest-300 bg-white/60 px-4 py-3 text-sm font-bold text-forest-700 sm:hidden">
+                    <button type="button" @click="showAllMissions = ! showAllMissions" class="mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-forest-200 bg-white px-4 py-3 text-sm font-bold text-forest-800 shadow-xs sm:hidden">
                         <span x-text="showAllMissions ? 'Ringkas daftar misi' : @js('Lihat semua '.count($about['missions']).' misi')">Lihat semua {{ count($about['missions']) }} misi</span>
                         <x-icon name="chevron-right" class="size-4 rotate-90 transition" x-bind:class="showAllMissions && '-rotate-90'" />
                     </button>
@@ -66,17 +84,19 @@
         @endif
 
         @if ($about['values'])
-            <div class="mt-12 sm:mt-16">
-                <h3 class="flex items-center gap-3 text-xl font-bold text-forest-900">
-                    <span class="grid size-10 place-items-center rounded-xl bg-sun-300/40 text-sun-600"><x-icon name="sparkles" /></span>
-                    Nilai-Nilai Kami
-                </h3>
-                <div class="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-3">
+            <div class="mt-16 sm:mt-28">
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Prinsip Kami</p>
+                    <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-4xl">Nilai-Nilai Kami</h3>
+                </div>
+                <div class="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
                     @foreach ($about['values'] as $value)
-                        <div class="group min-w-0 rounded-2xl border border-earth-200/70 bg-gradient-to-br from-white to-earth-50 p-4 break-words hyphens-auto transition hover:-translate-y-0.5 hover:border-forest-300 hover:shadow-md sm:p-6">
-                            <p class="text-[15px] leading-snug font-bold text-forest-900 sm:text-lg">{{ $value['title'] ?? '' }}</p>
+                        <div class="group relative min-w-0 overflow-hidden rounded-2xl bg-white p-5 break-words hyphens-auto ring-1 ring-earth-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_40px_-25px_rgba(26,56,36,0.35)] hover:ring-sun-400/50 sm:rounded-3xl sm:p-8">
+                            <div class="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-sun-400 to-sun-300 transition duration-500 group-hover:scale-x-100"></div>
+                            <span class="font-display text-sm font-semibold tracking-widest text-sun-600">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <p class="mt-2 font-display text-[1.05rem] leading-snug font-semibold text-forest-900 sm:mt-3 sm:text-xl">{{ $value['title'] ?? '' }}</p>
                             @if (! empty($value['description']))
-                                <p class="mt-1.5 text-[13px] leading-relaxed text-earth-700 sm:mt-2 sm:text-sm">{{ $value['description'] }}</p>
+                                <p class="mt-2 text-[13px] leading-relaxed text-earth-700 sm:mt-3 sm:text-sm">{{ $value['description'] }}</p>
                             @endif
                         </div>
                     @endforeach
@@ -85,21 +105,23 @@
         @endif
 
         @if ($about['legal_items'] || $about['legal_summary'])
-            <div class="mt-12 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-earth-200/60 sm:mt-16">
-                <div class="grid lg:grid-cols-3">
-                    <div class="bg-earth-100/70 p-6 sm:p-10">
-                        <span class="grid size-12 place-items-center rounded-2xl bg-white text-earth-700 shadow-xs"><x-icon name="scale" class="size-6" /></span>
-                        <h3 class="mt-5 text-xl font-bold text-forest-900">Legalitas Yayasan</h3>
+            <div class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-900 to-forest-950 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30 sm:mt-28">
+                <div class="pointer-events-none absolute -top-20 -left-20 size-64 rounded-full bg-sun-400/10 blur-3xl"></div>
+                <div class="relative grid lg:grid-cols-5">
+                    <div class="p-7 sm:p-12 lg:col-span-2">
+                        <span class="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-sun-300 to-sun-500 text-forest-950 shadow-lg shadow-sun-500/20"><x-icon name="scale" class="size-7" /></span>
+                        <p class="mt-6 text-xs font-bold tracking-[0.25em] text-sun-300 uppercase">Badan Hukum</p>
+                        <h3 class="mt-2 font-display text-2xl font-semibold sm:text-3xl">Legalitas Yayasan</h3>
                         @if ($about['legal_summary'])
-                            <p class="mt-3 leading-relaxed text-earth-700">{{ $about['legal_summary'] }}</p>
+                            <p class="mt-4 leading-[1.8] text-forest-100">{{ $about['legal_summary'] }}</p>
                         @endif
                     </div>
                     @if ($about['legal_items'])
-                        <dl class="divide-y divide-earth-100 px-2 py-2 sm:p-6 lg:col-span-2">
+                        <dl class="divide-y divide-white/10 border-t border-white/10 px-3 py-2 sm:px-10 sm:py-8 lg:col-span-3 lg:border-t-0 lg:border-l">
                             @foreach ($about['legal_items'] as $item)
-                                <div class="grid gap-1 px-4 py-4 sm:grid-cols-5 sm:gap-6">
-                                    <dt class="text-sm font-semibold text-earth-600 sm:col-span-2">{{ $item['label'] ?? '' }}</dt>
-                                    <dd class="text-[15px] font-semibold break-words text-forest-900 sm:col-span-3 sm:text-base">{{ $item['value'] ?? '' }}</dd>
+                                <div class="grid gap-1 px-4 py-4 sm:grid-cols-5 sm:gap-6 sm:px-0 sm:py-5">
+                                    <dt class="text-xs font-semibold tracking-wider text-sun-300 uppercase sm:col-span-2 sm:pt-1">{{ $item['label'] ?? '' }}</dt>
+                                    <dd class="text-[15px] font-semibold break-words text-white sm:col-span-3 sm:text-base">{{ $item['value'] ?? '' }}</dd>
                                 </div>
                             @endforeach
                         </dl>

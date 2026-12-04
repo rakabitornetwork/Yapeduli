@@ -3,22 +3,23 @@
 
     @php
         $cards = [
-            ['label' => 'Program Kerja', 'value' => $counts['programs'], 'icon' => 'sprout', 'route' => 'admin.programs.index'],
-            ['label' => 'Artikel Terbit', 'value' => $counts['published_posts'], 'icon' => 'newspaper', 'route' => 'admin.posts.index', 'note' => $counts['draft_posts'].' draft'],
-            ['label' => 'Foto Galeri', 'value' => $counts['gallery'], 'icon' => 'image', 'route' => 'admin.gallery.index'],
-            ['label' => 'Pengurus', 'value' => $counts['team'], 'icon' => 'users', 'route' => 'admin.team-members.index'],
-            ['label' => 'Mitra', 'value' => $counts['partners'], 'icon' => 'handshake', 'route' => 'admin.partners.index'],
-            ['label' => 'Pesan Belum Dibaca', 'value' => $counts['unread_messages'], 'icon' => 'inbox', 'route' => 'admin.messages.index'],
+            ['label' => 'Program Kerja', 'value' => $counts['programs'], 'icon' => 'sprout', 'route' => 'admin.programs.index', 'tone' => 'from-forest-500 to-forest-800 shadow-forest-800/25'],
+            ['label' => 'Artikel Terbit', 'value' => $counts['published_posts'], 'icon' => 'newspaper', 'route' => 'admin.posts.index', 'note' => $counts['draft_posts'].' draft', 'tone' => 'from-sea-400 to-[#0f6f7e] shadow-sea-500/25'],
+            ['label' => 'Foto Galeri', 'value' => $counts['gallery'], 'icon' => 'image', 'route' => 'admin.gallery.index', 'tone' => 'from-sun-400 to-[#c9780f] shadow-sun-500/25'],
+            ['label' => 'Pengurus', 'value' => $counts['team'], 'icon' => 'users', 'route' => 'admin.team-members.index', 'tone' => 'from-earth-500 to-earth-800 shadow-earth-700/25'],
+            ['label' => 'Mitra', 'value' => $counts['partners'], 'icon' => 'handshake', 'route' => 'admin.partners.index', 'tone' => 'from-[#7c6fd6] to-[#4a3fa8] shadow-[#4a3fa8]/25'],
+            ['label' => 'Pesan Belum Dibaca', 'value' => $counts['unread_messages'], 'icon' => 'inbox', 'route' => 'admin.messages.index', 'tone' => 'from-[#ea6a5a] to-[#b43a2c] shadow-[#b43a2c]/25'],
         ];
     @endphp
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($cards as $card)
-            <a href="{{ route($card['route']) }}" class="group flex items-center gap-4 rounded-2xl border border-earth-200/70 bg-white p-5 shadow-xs transition hover:border-forest-300 hover:shadow">
-                <span class="grid size-12 place-items-center rounded-xl bg-forest-50 text-forest-700 group-hover:bg-forest-600 group-hover:text-white"><x-icon :name="$card['icon']" class="size-6" /></span>
-                <span>
-                    <span class="block text-2xl font-bold text-forest-900">{{ $card['value'] }}</span>
-                    <span class="block text-sm text-earth-600">{{ $card['label'] }} @isset($card['note'])<span class="text-earth-400">· {{ $card['note'] }}</span>@endisset</span>
+            <a href="{{ route($card['route']) }}" class="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br {{ $card['tone'] }} p-5 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <x-icon :name="$card['icon']" class="pointer-events-none absolute -right-4 -bottom-5 size-28 rotate-12 text-white/10 transition duration-500 group-hover:scale-110 group-hover:text-white/15" />
+                <span class="relative grid size-12 shrink-0 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur-sm"><x-icon :name="$card['icon']" class="size-6" /></span>
+                <span class="relative">
+                    <span class="block text-3xl leading-none font-bold">{{ $card['value'] }}</span>
+                    <span class="mt-1 block text-sm font-medium text-white/90">{{ $card['label'] }} @isset($card['note'])<span class="text-white/70">· {{ $card['note'] }}</span>@endisset</span>
                 </span>
             </a>
         @endforeach

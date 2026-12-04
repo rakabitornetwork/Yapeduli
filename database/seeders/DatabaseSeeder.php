@@ -22,7 +22,15 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    private const SOURCE_DIRECTORY = 'bahan';
+    /**
+     * Folder (relative to the project root) holding the original source documents. Not committed to git.
+     */
+    protected string $sourceDirectory = 'bahan';
+
+    /**
+     * Folder (relative to the project root) holding the committed, pre-processed logo and favicon.
+     */
+    protected string $bundledBrandingDirectory = 'database/seeders/assets/branding';
 
     public function run(): void
     {
@@ -42,36 +50,42 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Copy the official logo from `bahan/` into the public disk as a trimmed, circular PNG plus a favicon.
+     * Put the official logo and favicon on the public disk.
+     *
+     * Prefers processing `bahan/logo.jpeg` (trimmed into a circular PNG); falls back to the
+     * pre-processed copies committed in the repository when `bahan/` is absent (e.g. on a fresh server).
      *
      * @return array{logo: string|null, favicon: string|null}
      */
     private function copyBrandingAssets(): array
     {
-        $source = base_path(self::SOURCE_DIRECTORY.'/logo.jpeg');
+        $source = base_path($this->sourceDirectory.'/logo.jpeg');
         $disk = Storage::disk('public');
 
-        if (! is_file($source)) {
-            $this->command?->warn('bahan/logo.jpeg tidak ditemukan, logo dilewati.');
+        if (is_file($source) && function_exists('imagecreatefromjpeg')) {
+            $logo = $this->circularLogo($source, 384);
+            $favicon = imagescale($logo, 64, 64, IMG_BICUBIC);
+            imagealphablending($favicon, false);
+            imagesavealpha($favicon, true);
 
-            return ['logo' => null, 'favicon' => null];
+            $disk->put('branding/logo.png', $this->pngBytes($logo));
+            $disk->put('branding/favicon.png', $this->pngBytes($favicon));
+
+            return ['logo' => 'branding/logo.png', 'favicon' => 'branding/favicon.png'];
         }
 
-        if (! function_exists('imagecreatefromjpeg')) {
-            $disk->put('branding/logo.jpeg', file_get_contents($source));
+        $bundled = base_path($this->bundledBrandingDirectory);
 
-            return ['logo' => 'branding/logo.jpeg', 'favicon' => 'branding/logo.jpeg'];
+        if (is_file($bundled.'/logo.png') && is_file($bundled.'/favicon.png')) {
+            $disk->put('branding/logo.png', file_get_contents($bundled.'/logo.png'));
+            $disk->put('branding/favicon.png', file_get_contents($bundled.'/favicon.png'));
+
+            return ['logo' => 'branding/logo.png', 'favicon' => 'branding/favicon.png'];
         }
 
-        $logo = $this->circularLogo($source, 384);
-        $favicon = imagescale($logo, 64, 64, IMG_BICUBIC);
-        imagealphablending($favicon, false);
-        imagesavealpha($favicon, true);
+        $this->command?->warn('Logo tidak ditemukan (bahan/logo.jpeg maupun aset bawaan), logo dilewati.');
 
-        $disk->put('branding/logo.png', $this->pngBytes($logo));
-        $disk->put('branding/favicon.png', $this->pngBytes($favicon));
-
-        return ['logo' => 'branding/logo.png', 'favicon' => 'branding/favicon.png'];
+        return ['logo' => null, 'favicon' => null];
     }
 
     /**

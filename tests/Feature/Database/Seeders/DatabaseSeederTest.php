@@ -45,6 +45,38 @@ class DatabaseSeederTest extends TestCase
         Storage::disk('public')->assertExists(['branding/logo.png', 'branding/favicon.png']);
     }
 
+    public function test_falls_back_to_the_bundled_logo_when_the_source_folder_is_missing(): void
+    {
+        Storage::fake('public');
+
+        $this->runSeeder(new class extends DatabaseSeeder
+        {
+            protected string $sourceDirectory = 'folder-yang-tidak-ada';
+        });
+
+        $this->assertSame('branding/logo.png', Setting::valueOf('logo'));
+        $this->assertSame('branding/favicon.png', Setting::valueOf('favicon'));
+        $this->assertSame(
+            file_get_contents(base_path('database/seeders/assets/branding/logo.png')),
+            Storage::disk('public')->get('branding/logo.png'),
+        );
+    }
+
+    public function test_leaves_logo_empty_when_no_logo_source_exists(): void
+    {
+        Storage::fake('public');
+
+        $this->runSeeder(new class extends DatabaseSeeder
+        {
+            protected string $sourceDirectory = 'folder-yang-tidak-ada';
+
+            protected string $bundledBrandingDirectory = 'folder-aset-yang-tidak-ada';
+        });
+
+        $this->assertNull(Setting::valueOf('logo'));
+        Storage::disk('public')->assertMissing('branding/logo.png');
+    }
+
     public function test_is_idempotent_when_run_twice(): void
     {
         Storage::fake('public');
@@ -63,5 +95,10 @@ class DatabaseSeederTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->get(route('home'))->assertOk()->assertDontSee('3212080812750002');
+    }
+
+    private function runSeeder(DatabaseSeeder $seeder): void
+    {
+        $seeder->setContainer($this->app)->__invoke();
     }
 }

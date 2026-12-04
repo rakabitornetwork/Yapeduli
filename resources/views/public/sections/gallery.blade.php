@@ -7,7 +7,7 @@
     ])->values();
 @endphp
 
-<section id="galeri" class="scroll-mt-20 bg-white py-20 sm:py-28"
+<section id="galeri" class="scroll-mt-16 bg-white py-16 sm:py-28"
          x-data="{
             items: @js($galleryData),
             filter: 'all',

@@ -1,4 +1,4 @@
-<section id="berita" class="scroll-mt-20 bg-earth-100/60 py-20 sm:py-28">
+<section id="berita" class="scroll-mt-16 bg-earth-100/60 py-16 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div class="max-w-2xl">

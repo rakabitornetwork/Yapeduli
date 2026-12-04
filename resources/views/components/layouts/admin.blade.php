@@ -35,7 +35,7 @@
 
     <aside class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-forest-900 text-forest-50 transition-transform lg:translate-x-0"
            :class="{ 'translate-x-0': sidebarOpen }">
-        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 border-b border-white/10 px-6 py-5">
+        <a href="{{ route('admin.dashboard') }}" class="flex h-20 shrink-0 items-center gap-3 border-b border-white/10 px-6">
             @if ($site['logo_url'])
                 <img src="{{ $site['logo_url'] }}" alt="" class="size-10 rounded-full bg-white">
             @else
@@ -77,7 +77,7 @@
     </aside>
 
     <div class="lg:pl-72">
-        <header class="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-earth-200/70 bg-white/80 px-4 backdrop-blur sm:px-8">
+        <header class="sticky top-0 z-20 flex h-20 items-center gap-4 border-b border-earth-200/70 bg-white/80 px-4 backdrop-blur sm:px-8">
             <button type="button" class="rounded-lg p-2 text-forest-800 hover:bg-forest-50 lg:hidden" @click="sidebarOpen = true" aria-label="Buka menu">
                 <x-icon name="menu" />
             </button>

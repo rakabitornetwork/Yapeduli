@@ -48,7 +48,7 @@
             @keydown.escape.window="open = false"
             x-effect="document.documentElement.classList.toggle('overflow-hidden', open)"
             class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
-            :class="open ? 'bg-white shadow-sm' : ((scrolled || solid) ? 'bg-white/95 shadow-sm backdrop-blur' : 'bg-transparent')">
+            :class="open ? 'bg-white/95 shadow-sm' : ((scrolled || solid) ? 'border-b border-white/40 bg-white/65 shadow-sm shadow-forest-950/5 backdrop-blur-lg backdrop-saturate-150' : 'border-b border-transparent bg-transparent')">
         <nav class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-18 sm:px-6 lg:px-8" aria-label="Navigasi utama">
             <a href="{{ route('home') }}" class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-none">
                 @if ($site['logo_url'])

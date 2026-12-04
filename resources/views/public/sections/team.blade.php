@@ -2,12 +2,12 @@
     $leadershipGroups = collect(\App\Models\TeamMember::GROUPS)->except('divisi');
 @endphp
 
-<section id="pengurus" class="scroll-mt-20 bg-earth-50 py-20 sm:py-28">
+<section id="pengurus" class="scroll-mt-16 bg-earth-50 py-16 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if ($teamMembers->isNotEmpty())
             <div class="mx-auto max-w-2xl text-center">
                 <p class="text-sm font-bold tracking-[0.2em] text-forest-600 uppercase">Struktur Organisasi</p>
-                <h2 class="mt-3 font-display text-3xl font-semibold text-forest-950 sm:text-4xl">Pengurus Yayasan</h2>
+                <h2 class="mt-3 font-display text-[1.7rem] font-semibold text-forest-950 sm:text-4xl">Pengurus Yayasan</h2>
             </div>
 
             @php
@@ -15,13 +15,13 @@
             @endphp
 
             @if ($leaders->isNotEmpty())
-                <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                     @foreach ($leaders as $member)
-                        <div class="flex items-start gap-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-earth-200/60">
+                        <div class="flex items-start gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-earth-200/60 sm:rounded-3xl sm:p-6">
                             @if ($member->photo_url)
-                                <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="size-16 shrink-0 rounded-2xl object-cover">
+                                <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="size-14 shrink-0 rounded-2xl object-cover sm:size-16">
                             @else
-                                <span class="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-forest-500 to-forest-700 text-lg font-bold text-white">{{ $member->initials }}</span>
+                                <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-forest-500 to-forest-700 text-lg font-bold text-white sm:size-16">{{ $member->initials }}</span>
                             @endif
                             <div>
                                 <p class="text-xs font-bold tracking-wide text-earth-500 uppercase">{{ $member->group_label }}</p>
@@ -37,16 +37,16 @@
             @endif
 
             @if ($teamMembers->has('divisi'))
-                <h3 class="mt-14 text-center text-lg font-bold text-forest-900">{{ \App\Models\TeamMember::GROUPS['divisi'] }}</h3>
-                <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                <h3 class="mt-10 text-center text-lg font-bold text-forest-900 sm:mt-14">{{ \App\Models\TeamMember::GROUPS['divisi'] }}</h3>
+                <div class="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
                     @foreach ($teamMembers['divisi'] as $member)
-                        <div class="rounded-2xl bg-white p-5 text-center shadow-xs ring-1 ring-earth-200/60">
+                        <div class="rounded-2xl bg-white p-4 text-center shadow-xs ring-1 ring-earth-200/60 sm:p-5">
                             @if ($member->photo_url)
                                 <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="mx-auto size-16 rounded-full object-cover">
                             @else
-                                <span class="mx-auto grid size-16 place-items-center rounded-full bg-earth-100 text-lg font-bold text-earth-700">{{ $member->initials }}</span>
+                                <span class="mx-auto grid size-14 place-items-center rounded-full bg-earth-100 text-lg font-bold text-earth-700 sm:size-16">{{ $member->initials }}</span>
                             @endif
-                            <p class="mt-3 font-bold text-forest-900">{{ $member->name }}</p>
+                            <p class="mt-3 text-[15px] leading-snug font-bold text-forest-900 sm:text-base">{{ $member->name }}</p>
                             <p class="mt-1 text-xs leading-snug text-earth-600">{{ $member->position }}</p>
                         </div>
                     @endforeach

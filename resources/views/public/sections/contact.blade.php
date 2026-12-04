@@ -7,23 +7,23 @@
     ]));
 @endphp
 
-<section id="kontak" class="scroll-mt-20 bg-white py-20 sm:py-28">
+<section id="kontak" class="scroll-mt-16 bg-white py-16 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
             <p class="text-sm font-bold tracking-[0.2em] text-forest-600 uppercase">Kontak</p>
-            <h2 class="mt-3 font-display text-3xl font-semibold text-forest-950 sm:text-4xl">Mari Bergerak Bersama</h2>
-            <p class="mt-4 text-lg text-earth-700">Punya pertanyaan, ingin menjadi relawan, atau menjalin kerja sama? Hubungi kami.</p>
+            <h2 class="mt-3 font-display text-[1.7rem] font-semibold text-forest-950 sm:text-4xl">Mari Bergerak Bersama</h2>
+            <p class="mt-3 text-base text-earth-700 sm:mt-4 sm:text-lg">Punya pertanyaan, ingin menjadi relawan, atau menjalin kerja sama? Hubungi kami.</p>
         </div>
 
-        <div class="mt-14 grid gap-8 lg:grid-cols-5">
-            <div class="space-y-4 lg:col-span-2">
+        <div class="mt-10 grid gap-6 sm:mt-14 sm:gap-8 lg:grid-cols-5">
+            <div class="min-w-0 space-y-3 sm:space-y-4 lg:col-span-2">
                 @foreach ($contactItems as $item)
-                    <div class="flex gap-4 rounded-2xl bg-earth-50 p-5 ring-1 ring-earth-200/60">
+                    <div class="flex gap-4 rounded-2xl bg-earth-50 p-4 ring-1 ring-earth-200/60 sm:p-5">
                         <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-forest-600 text-white"><x-icon :name="$item['icon']" /></span>
                         <div class="min-w-0">
                             <p class="text-xs font-bold tracking-wide text-earth-500 uppercase">{{ $item['label'] }}</p>
                             @if ($item['href'])
-                                <a href="{{ $item['href'] }}" class="mt-0.5 block font-semibold break-words text-forest-900 hover:text-forest-600">{{ $item['value'] }}</a>
+                                <a href="{{ $item['href'] }}" class="mt-0.5 block font-semibold [overflow-wrap:anywhere] text-forest-900 hover:text-forest-600">{{ $item['value'] }}</a>
                             @else
                                 <p class="mt-0.5 font-semibold text-forest-900">{{ $item['value'] }}</p>
                             @endif
@@ -68,8 +68,8 @@
                 @endif
             </div>
 
-            <div class="lg:col-span-3">
-                <div class="rounded-3xl bg-forest-900 p-6 text-white shadow-xl sm:p-10">
+            <div class="min-w-0 lg:col-span-3">
+                <div class="rounded-3xl bg-forest-900 p-5 text-white shadow-xl sm:p-10">
                     <h3 class="text-xl font-bold">Kirim Pesan</h3>
                     @if (session('contact_status'))
                         <div class="mt-5 flex items-start gap-3 rounded-2xl bg-forest-600/40 p-4 text-sm text-forest-50 ring-1 ring-forest-400/40">
@@ -102,7 +102,7 @@
                             @enderror
                         </div>
                         <div class="sm:col-span-2">
-                            <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-sun-400 px-7 py-3.5 text-sm font-bold text-forest-950 transition hover:bg-sun-300">
+                            <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sun-400 px-7 py-3.5 sm:w-auto text-sm font-bold text-forest-950 transition hover:bg-sun-300">
                                 <x-icon name="send" class="size-4" /> Kirim Pesan
                             </button>
                         </div>
@@ -112,8 +112,8 @@
         </div>
 
         @if ($site['map_embed_url'])
-            <div class="mt-10 overflow-hidden rounded-3xl shadow-sm ring-1 ring-earth-200/60">
-                <iframe src="{{ $site['map_embed_url'] }}" title="Peta lokasi sekretariat" class="h-80 w-full sm:h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="mt-8 overflow-hidden rounded-3xl shadow-sm ring-1 ring-earth-200/60 sm:mt-10">
+                <iframe src="{{ $site['map_embed_url'] }}" title="Peta lokasi sekretariat" class="h-64 w-full sm:h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
         @endif
     </div>

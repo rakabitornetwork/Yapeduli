@@ -1,4 +1,4 @@
-<section id="dampak" class="scroll-mt-20 bg-forest-900 py-16 text-white sm:py-20">
+<section id="dampak" class="scroll-mt-16 bg-forest-900 py-16 text-white sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p class="text-center text-sm font-bold tracking-[0.2em] text-sun-300 uppercase">Dampak Kami</p>
         <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-{{ min(max($statistics->count(), 2), 4) }}">

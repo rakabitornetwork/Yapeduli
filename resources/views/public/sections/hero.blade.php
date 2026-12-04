@@ -1,4 +1,4 @@
-<section class="relative isolate flex min-h-[min(92svh,56rem)] items-center overflow-hidden bg-forest-950 pt-24 pb-16 text-white">
+<section class="relative isolate flex min-h-[min(92svh,56rem)] items-center overflow-hidden bg-forest-950 pt-24 pb-20 text-white sm:pt-28">
     @if ($hero['image'])
         <img src="{{ $hero['image'] }}" alt="" class="absolute inset-0 -z-20 size-full object-cover">
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/90 via-forest-950/70 to-forest-950/30"></div>
@@ -10,24 +10,30 @@
     @endif
 
     <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div class="lg:col-span-7">
+        <div class="text-center lg:col-span-7 lg:text-left">
+            @if (! $hero['image'] && $site['logo_url'])
+                <div class="relative mx-auto mb-7 w-fit lg:hidden">
+                    <div class="absolute inset-2 rounded-full bg-forest-400/30 blur-xl"></div>
+                    <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" width="160" height="160" class="relative size-32 rounded-full bg-white shadow-2xl ring-8 ring-white/10 sm:size-40">
+                </div>
+            @endif
             @if ($hero['badge'])
                 <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-sun-300 backdrop-blur sm:text-sm">
                     <x-icon name="leaf" class="size-4" /> {{ $hero['badge'] }}
                 </p>
             @endif
-            <h1 class="mt-6 font-display text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-6xl">{{ $hero['title'] }}</h1>
+            <h1 class="mt-5 font-display text-[2.15rem] leading-[1.12] font-semibold text-balance sm:mt-6 sm:text-5xl lg:text-6xl">{{ $hero['title'] }}</h1>
             @if ($hero['subtitle'])
-                <p class="mt-6 max-w-2xl text-base leading-relaxed text-forest-100 sm:text-lg">{{ $hero['subtitle'] }}</p>
+                <p class="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-forest-100 sm:mt-6 sm:text-lg lg:mx-0">{{ $hero['subtitle'] }}</p>
             @endif
-            <div class="mt-9 flex flex-wrap gap-3">
+            <div class="mx-auto mt-8 flex max-w-sm flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
                 @if ($hero['cta_text'] && $hero['cta_url'])
-                    <a href="{{ $hero['cta_url'] }}" class="inline-flex items-center gap-2 rounded-full bg-sun-400 px-7 py-3.5 text-sm font-bold text-forest-950 shadow-lg shadow-sun-500/20 transition hover:bg-sun-300">
+                    <a href="{{ $hero['cta_url'] }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-7 py-3.5 text-sm font-bold text-forest-950 shadow-lg shadow-sun-500/20 transition hover:bg-sun-300">
                         {{ $hero['cta_text'] }} <x-icon name="arrow-right" class="size-4" />
                     </a>
                 @endif
                 @if ($site['whatsapp_url'])
-                    <a href="{{ $site['whatsapp_url'] }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">
+                    <a href="{{ $site['whatsapp_url'] }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">
                         <x-icon name="whatsapp" class="size-4" /> Bergabung Bersama Kami
                     </a>
                 @endif

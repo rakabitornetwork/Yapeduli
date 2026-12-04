@@ -40,51 +40,71 @@
     @include('partials.theme')
     @stack('head')
 </head>
-<body class="bg-earth-50 font-sans text-earth-900 antialiased">
-    <header x-data="{ open: false, scrolled: false }"
+<body class="overflow-x-clip bg-earth-50 font-sans text-earth-900 antialiased">
+    <header x-data="{ open: false, scrolled: false, solid: @js(! $transparentNav) }"
             x-init="scrolled = window.scrollY > 24"
             @scroll.window="scrolled = window.scrollY > 24"
+            @resize.window="if (window.innerWidth >= 1024) open = false"
+            @keydown.escape.window="open = false"
+            x-effect="document.documentElement.classList.toggle('overflow-hidden', open)"
             class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
-            :class="(scrolled || open || {{ $transparentNav ? 'false' : 'true' }}) ? 'bg-white/95 shadow-sm backdrop-blur' : 'bg-transparent'">
-        <nav class="mx-auto flex h-18 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3">
+            :class="open ? 'bg-white shadow-sm' : ((scrolled || solid) ? 'bg-white/95 shadow-sm backdrop-blur' : 'bg-transparent')">
+        <nav class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-18 sm:px-6 lg:px-8" aria-label="Navigasi utama">
+            <a href="{{ route('home') }}" class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-none">
                 @if ($site['logo_url'])
-                    <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" class="size-11 shrink-0 rounded-full bg-white shadow-sm">
+                    <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" width="44" height="44" class="size-10 shrink-0 rounded-full bg-white shadow-sm ring-2 ring-white/70 sm:size-11">
                 @endif
-                <span class="min-w-0 leading-tight transition-colors" :class="(scrolled || open || {{ $transparentNav ? 'false' : 'true' }}) ? 'text-forest-900' : 'text-white'">
-                    <span class="block truncate text-sm font-extrabold tracking-tight sm:text-base">{{ $site['short_name'] ?? $site['name'] }}</span>
+                <span class="min-w-0 leading-tight transition-colors" :class="(scrolled || open || solid) ? 'text-forest-900' : 'text-white'">
+                    <span class="block truncate text-[15px] font-extrabold tracking-tight sm:text-base">{{ $site['short_name'] ?? $site['name'] }}</span>
                     @if ($site['short_name'])
-                        <span class="hidden truncate text-[11px] font-medium opacity-75 sm:block">{{ $site['name'] }}</span>
+                        <span class="block truncate text-[10.5px] font-medium opacity-75 sm:text-[11px]">{{ $site['name'] }}</span>
                     @endif
                 </span>
             </a>
 
-            <div class="ml-auto hidden items-center gap-1 lg:flex">
+            <div class="hidden items-center gap-1 lg:ml-auto lg:flex">
                 @foreach ($site['navigation'] as $item)
                     <a href="{{ $anchorUrl($item['anchor']) }}" class="rounded-full px-3 py-2 text-sm font-semibold transition"
-                       :class="(scrolled || {{ $transparentNav ? 'false' : 'true' }}) ? 'text-forest-800 hover:bg-forest-50' : 'text-white/90 hover:bg-white/10 hover:text-white'">{{ $item['label'] }}</a>
+                       :class="(scrolled || solid) ? 'text-forest-800 hover:bg-forest-50' : 'text-white/90 hover:bg-white/10 hover:text-white'">{{ $item['label'] }}</a>
                 @endforeach
             </div>
 
-            @if ($ctaUrl)
-                <a href="{{ $ctaUrl }}" @if ($site['whatsapp_url']) target="_blank" rel="noopener" @endif
-                   class="ml-auto hidden items-center gap-2 rounded-full bg-sun-400 px-5 py-2.5 text-sm font-bold text-forest-950 shadow-sm transition hover:bg-sun-300 sm:inline-flex lg:ml-2">
-                    <x-icon :name="$site['whatsapp_url'] ? 'whatsapp' : 'mail'" class="size-4" /> Hubungi Kami
-                </a>
-            @endif
+            <div class="ml-auto flex shrink-0 items-center gap-2 lg:ml-2">
+                @if ($ctaUrl)
+                    <a href="{{ $ctaUrl }}" @if ($site['whatsapp_url']) target="_blank" rel="noopener" @endif
+                       class="hidden items-center gap-2 rounded-full bg-sun-400 px-5 py-2.5 text-sm font-bold text-forest-950 shadow-sm transition hover:bg-sun-300 sm:inline-flex">
+                        <x-icon :name="$site['whatsapp_url'] ? 'whatsapp' : 'mail'" class="size-4" /> Hubungi Kami
+                    </a>
+                @endif
 
-            <button type="button" @click="open = ! open" class="rounded-lg p-2 transition lg:hidden" :class="(scrolled || open || {{ $transparentNav ? 'false' : 'true' }}) ? 'text-forest-900 hover:bg-forest-50' : 'text-white hover:bg-white/10'" :aria-expanded="open" aria-label="Menu">
-                <x-icon name="menu" x-show="! open" class="size-6" />
-                <x-icon name="close" x-show="open" x-cloak class="size-6" />
-            </button>
+                @if ($site['navigation'] || $ctaUrl)
+                    <button type="button" @click="open = ! open"
+                            class="grid size-11 place-items-center rounded-full ring-1 transition lg:hidden"
+                            :class="(scrolled || open || solid) ? 'bg-forest-50 text-forest-900 ring-forest-100 hover:bg-forest-100' : 'bg-white/10 text-white ring-white/25 hover:bg-white/20'"
+                            :aria-expanded="open.toString()" aria-controls="mobile-menu" :aria-label="open ? 'Tutup menu' : 'Buka menu'">
+                        <x-icon name="menu" x-show="! open" class="size-5.5" />
+                        <x-icon name="close" x-show="open" x-cloak class="size-5.5" />
+                    </button>
+                @endif
+            </div>
         </nav>
 
-        <div x-cloak x-show="open" x-transition.origin.top class="border-t border-earth-100 bg-white px-4 pt-2 pb-5 lg:hidden">
-            @foreach ($site['navigation'] as $item)
-                <a href="{{ $anchorUrl($item['anchor']) }}" @click="open = false" class="block rounded-lg px-3 py-2.5 font-semibold text-forest-900 hover:bg-forest-50">{{ $item['label'] }}</a>
-            @endforeach
+        <div x-cloak x-show="open" x-transition.opacity class="fixed inset-x-0 top-16 bottom-0 bg-forest-950/40 backdrop-blur-[2px] sm:top-18 lg:hidden" @click="open = false" aria-hidden="true"></div>
+
+        <div id="mobile-menu" x-cloak x-show="open"
+             x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 -translate-y-2"
+             class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-3xl border-t border-earth-100 bg-white px-4 pt-3 pb-6 shadow-xl sm:px-6 lg:hidden">
+            <nav class="grid gap-1" aria-label="Menu seluler">
+                @foreach ($site['navigation'] as $item)
+                    <a href="{{ $anchorUrl($item['anchor']) }}" @click="open = false" class="flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-semibold text-forest-900 transition hover:bg-forest-50 active:bg-forest-100">
+                        {{ $item['label'] }}
+                        <x-icon name="chevron-right" class="size-4 text-earth-400" />
+                    </a>
+                @endforeach
+            </nav>
             @if ($ctaUrl)
-                <a href="{{ $ctaUrl }}" @if ($site['whatsapp_url']) target="_blank" rel="noopener" @endif class="mt-3 flex items-center justify-center gap-2 rounded-full bg-sun-400 px-5 py-3 text-sm font-bold text-forest-950">
+                <a href="{{ $ctaUrl }}" @if ($site['whatsapp_url']) target="_blank" rel="noopener" @endif class="mt-4 flex items-center justify-center gap-2 rounded-full bg-sun-400 px-5 py-3.5 text-sm font-bold text-forest-950 shadow-sm">
                     <x-icon :name="$site['whatsapp_url'] ? 'whatsapp' : 'mail'" class="size-4" /> Hubungi Kami
                 </a>
             @endif
@@ -97,7 +117,7 @@
 
     <footer class="relative overflow-hidden bg-forest-950 text-forest-100">
         <div class="pointer-events-none absolute -top-32 right-0 size-96 rounded-full bg-forest-700/20 blur-3xl"></div>
-        <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
+        <div class="relative mx-auto grid max-w-7xl gap-10 px-4 pt-14 pb-24 sm:px-6 sm:py-16 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-5">
                 <div class="flex items-center gap-3">
                     @if ($site['logo_url'])
@@ -148,7 +168,7 @@
                                     <li class="flex gap-3"><x-icon name="map-pin" class="mt-0.5 size-4 text-sun-400" /> {{ $site['address'] }}</li>
                                 @endif
                                 @if ($site['email'])
-                                    <li class="flex gap-3"><x-icon name="mail" class="mt-0.5 size-4 text-sun-400" /> <a href="mailto:{{ $site['email'] }}" class="break-all hover:text-white">{{ $site['email'] }}</a></li>
+                                    <li class="flex gap-3"><x-icon name="mail" class="mt-0.5 size-4 text-sun-400" /> <a href="mailto:{{ $site['email'] }}" class="[overflow-wrap:anywhere] hover:text-white">{{ $site['email'] }}</a></li>
                                 @endif
                                 @if ($site['phone'])
                                     <li class="flex gap-3"><x-icon name="phone" class="mt-0.5 size-4 text-sun-400" /> <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="hover:text-white">{{ $site['phone'] }}</a></li>

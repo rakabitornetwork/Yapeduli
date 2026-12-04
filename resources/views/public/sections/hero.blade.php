@@ -14,11 +14,11 @@
             @if (! $hero['image'] && $site['logo_url'])
                 <div class="relative mx-auto mb-7 w-fit lg:hidden">
                     <div class="absolute inset-2 rounded-full bg-forest-400/30 blur-xl"></div>
-                    <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" width="160" height="160" class="relative size-32 rounded-full bg-white shadow-2xl ring-8 ring-white/10 sm:size-40">
+                    <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" width="160" height="160" class="relative size-32 rounded-full bg-white shadow-2xl ring-4 ring-sun-400/60 ring-offset-4 ring-offset-forest-900 sm:size-40">
                 </div>
             @endif
             @if ($hero['badge'])
-                <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-sun-300 backdrop-blur sm:text-sm">
+                <p class="inline-flex items-center gap-2 rounded-full border border-sun-400/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-sun-300 backdrop-blur sm:text-sm">
                     <x-icon name="leaf" class="size-4" /> {{ $hero['badge'] }}
                 </p>
             @endif
@@ -28,7 +28,7 @@
             @endif
             <div class="mx-auto mt-8 flex max-w-sm flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
                 @if ($hero['cta_text'] && $hero['cta_url'])
-                    <a href="{{ $hero['cta_url'] }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-7 py-3.5 text-sm font-bold text-forest-950 shadow-lg shadow-sun-500/20 transition hover:bg-sun-300">
+                    <a href="{{ $hero['cta_url'] }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sun-300 to-sun-500 px-8 py-3.5 text-sm font-bold text-forest-950 shadow-lg shadow-sun-500/25 transition hover:-translate-y-0.5 hover:shadow-sun-500/40">
                         {{ $hero['cta_text'] }} <x-icon name="arrow-right" class="size-4" />
                     </a>
                 @endif
@@ -43,7 +43,8 @@
         @if (! $hero['image'] && $site['logo_url'])
             <div class="relative hidden justify-center lg:col-span-5 lg:flex">
                 <div class="absolute inset-8 rounded-full bg-forest-400/20 blur-2xl"></div>
-                <div class="relative rounded-full bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur">
+                <div class="relative rounded-full bg-white/5 p-6 ring-1 ring-sun-400/40 backdrop-blur">
+                    <div class="absolute -inset-4 rounded-full border border-sun-400/20"></div>
                     <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" class="size-80 rounded-full bg-white shadow-2xl xl:size-96">
                 </div>
             </div>

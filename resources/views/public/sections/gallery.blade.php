@@ -7,7 +7,7 @@
     ])->values();
 @endphp
 
-<section id="galeri" class="scroll-mt-16 bg-white py-16 sm:py-28"
+<section id="galeri" class="relative scroll-mt-16 bg-gradient-to-b from-white to-earth-50/60 py-20 sm:py-32"
          x-data="{
             items: @js($galleryData),
             filter: 'all',
@@ -25,26 +25,23 @@
          @keydown.arrow-right.window="current !== null && step(1)"
          @keydown.arrow-left.window="current !== null && step(-1)">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center">
-            <p class="text-sm font-bold tracking-[0.2em] text-forest-600 uppercase">Galeri</p>
-            <h2 class="mt-3 font-display text-3xl font-semibold text-forest-950 sm:text-4xl">Dokumentasi Kegiatan</h2>
-        </div>
+        <x-public.section-heading eyebrow="Galeri" title="Dokumentasi Kegiatan" />
 
         @if ($galleryCategories->count() > 1)
-            <div class="mt-8 flex flex-wrap justify-center gap-2">
-                <button type="button" @click="filter = 'all'" class="rounded-full px-4 py-2 text-sm font-semibold transition" :class="filter === 'all' ? 'bg-forest-700 text-white' : 'bg-earth-100 text-forest-800 hover:bg-earth-200'">Semua</button>
+            <div class="mt-8 flex flex-wrap justify-center gap-2 sm:mt-10">
+                <button type="button" @click="filter = 'all'" class="rounded-full px-4 py-2 text-sm font-semibold transition" :class="filter === 'all' ? 'bg-forest-800 text-sun-300 shadow-md' : 'bg-white text-forest-800 ring-1 ring-earth-200 hover:ring-sun-400/60'">Semua</button>
                 @foreach ($galleryCategories as $category)
-                    <button type="button" @click="filter = @js($category)" class="rounded-full px-4 py-2 text-sm font-semibold transition" :class="filter === @js($category) ? 'bg-forest-700 text-white' : 'bg-earth-100 text-forest-800 hover:bg-earth-200'">{{ $category }}</button>
+                    <button type="button" @click="filter = @js($category)" class="rounded-full px-4 py-2 text-sm font-semibold transition" :class="filter === @js($category) ? 'bg-forest-800 text-sun-300 shadow-md' : 'bg-white text-forest-800 ring-1 ring-earth-200 hover:ring-sun-400/60'">{{ $category }}</button>
                 @endforeach
             </div>
         @endif
 
-        <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div class="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             <template x-for="item in visible" :key="item.index">
-                <button type="button" @click="open(item.index)" class="group relative aspect-square overflow-hidden rounded-2xl bg-earth-100 focus:ring-4 focus:ring-forest-500/30 focus:outline-none">
-                    <img :src="item.src" :alt="item.title || 'Dokumentasi kegiatan'" class="size-full object-cover transition duration-500 group-hover:scale-110" loading="lazy">
-                    <span class="absolute inset-0 flex items-end bg-gradient-to-t from-forest-950/80 via-transparent to-transparent p-4 text-left opacity-0 transition group-hover:opacity-100">
-                        <span class="text-sm font-semibold text-white" x-text="item.title || item.category || ''"></span>
+                <button type="button" @click="open(item.index)" class="group relative aspect-square overflow-hidden rounded-2xl bg-earth-100 ring-1 ring-earth-200/70 transition duration-300 hover:shadow-[0_25px_40px_-20px_rgba(26,56,36,0.5)] hover:ring-sun-400/60 focus:ring-4 focus:ring-sun-400/40 focus:outline-none sm:rounded-3xl">
+                    <img :src="item.src" :alt="item.title || 'Dokumentasi kegiatan'" class="size-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
+                    <span class="absolute inset-0 flex items-end bg-gradient-to-t from-forest-950/85 via-forest-950/10 to-transparent p-4 text-left opacity-0 transition duration-300 group-hover:opacity-100 sm:p-5">
+                        <span class="font-display text-base font-semibold text-white" x-text="item.title || item.category || ''"></span>
                     </span>
                 </button>
             </template>

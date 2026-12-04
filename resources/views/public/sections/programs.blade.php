@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <x-public.section-heading eyebrow="Program Kerja" title="Pilar Kegiatan Kami" subtitle="Tindakan nyata untuk menjaga bumi, dari penghijauan hingga pemberdayaan masyarakat." />
 
-        <div class="mt-10 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        <div data-reveal-group class="mt-10 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             @foreach ($programs as $program)
                 <article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-earth-200/70 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-28px_rgba(26,56,36,0.4)] hover:ring-sun-400/50 sm:rounded-3xl">
                     <div class="absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-sun-400 to-sun-300 transition duration-500 group-hover:scale-x-100"></div>

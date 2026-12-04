@@ -12,7 +12,7 @@
             @endphp
 
             @if ($leaders->isNotEmpty())
-                <div class="mt-10 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                <div data-reveal-group class="mt-10 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                     @foreach ($leaders as $member)
                         <div class="group relative flex items-start gap-4 overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-earth-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_40px_-25px_rgba(26,56,36,0.35)] hover:ring-sun-400/50 sm:rounded-3xl sm:p-7">
                             <div class="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-sun-400 to-sun-300 transition duration-500 group-hover:scale-x-100"></div>
@@ -35,12 +35,12 @@
             @endif
 
             @if ($teamMembers->has('divisi'))
-                <div class="mt-14 flex items-center justify-center gap-4 text-sun-600 sm:mt-20">
+                <div data-reveal class="mt-14 flex items-center justify-center gap-4 text-sun-600 sm:mt-20">
                     <span class="h-px w-10 bg-gradient-to-r from-transparent to-sun-500 sm:w-14"></span>
                     <h3 class="font-display text-xl font-semibold text-forest-950 sm:text-2xl">{{ \App\Models\TeamMember::GROUPS['divisi'] }}</h3>
                     <span class="h-px w-10 bg-gradient-to-l from-transparent to-sun-500 sm:w-14"></span>
                 </div>
-                <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
+                <div data-reveal-group class="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
                     @foreach ($teamMembers['divisi'] as $member)
                         <div class="rounded-2xl bg-white p-4 text-center ring-1 ring-earth-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-sun-400/50 sm:p-6">
                             @if ($member->photo_url)

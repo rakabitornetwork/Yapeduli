@@ -13,7 +13,7 @@
             @if ($about['intro'])
                 <p class="mx-auto mt-6 max-w-2xl text-base leading-[1.8] text-earth-800 sm:text-lg">{{ $about['intro'] }}</p>
             @endif
-            <div class="mt-8 flex items-center justify-center gap-3 text-sun-500" aria-hidden="true">
+            <div data-reveal style="--d: 150ms" class="mt-8 flex items-center justify-center gap-3 text-sun-500" aria-hidden="true">
                 <span class="size-1 rotate-45 bg-current"></span>
                 <span class="size-1.5 rotate-45 bg-current"></span>
                 <span class="size-1 rotate-45 bg-current"></span>
@@ -21,7 +21,7 @@
         </div>
 
         @if ($about['history'] || $about['vision'])
-            <div class="mt-12 grid gap-6 sm:mt-20 sm:gap-8 lg:grid-cols-5">
+            <div data-reveal-group class="mt-12 grid gap-6 sm:mt-20 sm:gap-8 lg:grid-cols-5">
                 @if ($about['history'])
                     <article @class(['relative overflow-hidden rounded-[2rem] bg-white p-7 shadow-[0_30px_60px_-30px_rgba(26,56,36,0.25)] ring-1 ring-earth-200/70 sm:p-12', 'lg:col-span-3' => $about['vision'], 'lg:col-span-5' => ! $about['vision']])>
                         <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sun-300 via-sun-500 to-sun-300"></div>
@@ -60,11 +60,11 @@
         @if ($about['missions'])
             @php $collapsedMissionCount = 4; @endphp
             <div class="mt-16 sm:mt-28" x-data="{ showAllMissions: false }">
-                <div class="mx-auto max-w-2xl text-center">
+                <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Komitmen Kami</p>
                     <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-4xl">Misi</h3>
                 </div>
-                <ol class="mt-8 grid gap-x-12 sm:mt-12 md:grid-cols-2">
+                <ol data-reveal-group class="mt-8 grid gap-x-12 sm:mt-12 md:grid-cols-2">
                     @foreach ($about['missions'] as $mission)
                         <li @class(['group flex gap-5 border-t border-earth-200 py-5 transition sm:gap-6 sm:py-7', 'max-sm:hidden' => $loop->index >= $collapsedMissionCount])
                             @if ($loop->index >= $collapsedMissionCount) :class="{ 'max-sm:hidden': ! showAllMissions }" @endif>
@@ -85,11 +85,11 @@
 
         @if ($about['values'])
             <div class="mt-16 sm:mt-28">
-                <div class="mx-auto max-w-2xl text-center">
+                <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Prinsip Kami</p>
                     <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-4xl">Nilai-Nilai Kami</h3>
                 </div>
-                <div class="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+                <div data-reveal-group class="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
                     @foreach ($about['values'] as $value)
                         <div class="group relative min-w-0 overflow-hidden rounded-2xl bg-white p-5 break-words hyphens-auto ring-1 ring-earth-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_40px_-25px_rgba(26,56,36,0.35)] hover:ring-sun-400/50 sm:rounded-3xl sm:p-8">
                             <div class="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-sun-400 to-sun-300 transition duration-500 group-hover:scale-x-100"></div>
@@ -105,7 +105,7 @@
         @endif
 
         @if ($about['legal_items'] || $about['legal_summary'])
-            <div class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-900 to-forest-950 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30 sm:mt-28">
+            <div data-reveal class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-900 to-forest-950 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30 sm:mt-28">
                 <div class="pointer-events-none absolute -top-20 -left-20 size-64 rounded-full bg-sun-400/10 blur-3xl"></div>
                 <div class="relative grid lg:grid-cols-5">
                     <div class="p-7 sm:p-12 lg:col-span-2">

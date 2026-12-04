@@ -6,7 +6,7 @@
                 Lihat Semua <x-icon name="arrow-right" class="size-4" />
             </a>
         </div>
-        <div class="mt-10 grid gap-6 sm:mt-14 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal-group class="mt-10 grid gap-6 sm:mt-14 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($posts as $post)
                 <x-public.post-card :post="$post" />
             @endforeach

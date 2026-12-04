@@ -3,7 +3,7 @@
     <div class="pointer-events-none absolute -right-24 -bottom-32 -z-10 size-96 rounded-full bg-sun-400/10 blur-3xl"></div>
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <x-public.section-heading eyebrow="Dampak Kami" title="Angka yang Berbicara" dark />
-        <div class="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-{{ min(max($statistics->count(), 2), 4) }}">
+        <div data-reveal-group class="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-{{ min(max($statistics->count(), 2), 4) }}">
             @foreach ($statistics as $statistic)
                 @php $numeric = (int) preg_replace('/\D/', '', $statistic->value); @endphp
                 <div class="group relative overflow-hidden rounded-3xl bg-white/[0.04] p-8 text-center ring-1 ring-sun-400/20 backdrop-blur transition duration-300 hover:bg-white/[0.07] hover:ring-sun-400/50 sm:p-10"

@@ -38,6 +38,7 @@
         <link rel="apple-touch-icon" href="{{ $site['logo_url'] ?? $site['favicon_url'] }}">
     @endif
     @include('partials.theme')
+    @include('partials.motion')
     @stack('head')
 </head>
 <body class="overflow-x-clip bg-earth-50 font-sans text-earth-900 antialiased">
@@ -49,7 +50,7 @@
             x-effect="document.documentElement.classList.toggle('overflow-hidden', open)"
             class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
             :class="open ? 'bg-white/95 shadow-sm' : ((scrolled || solid) ? 'border-b border-white/40 bg-white/65 shadow-sm shadow-forest-950/5 backdrop-blur-lg backdrop-saturate-150' : 'border-b border-transparent bg-transparent')">
-        <nav class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-18 sm:px-6 lg:px-8" aria-label="Navigasi utama">
+        <nav class="anim-drop mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-18 sm:px-6 lg:px-8" aria-label="Navigasi utama">
             <a href="{{ route('home') }}" class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-none">
                 @if ($site['logo_url'])
                     <img src="{{ $site['logo_url'] }}" alt="Logo {{ $site['name'] }}" width="44" height="44" class="size-10 shrink-0 rounded-full bg-white shadow-sm ring-2 ring-white/70 sm:size-11">

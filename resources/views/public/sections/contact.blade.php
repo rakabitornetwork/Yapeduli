@@ -12,7 +12,7 @@
         <x-public.section-heading eyebrow="Kontak" title="Mari Bergerak Bersama" subtitle="Punya pertanyaan, ingin menjadi relawan, atau menjalin kerja sama? Hubungi kami." />
 
         <div class="mt-12 grid gap-6 sm:mt-16 sm:gap-8 lg:grid-cols-5">
-            <div class="min-w-0 space-y-3 sm:space-y-4 lg:col-span-2">
+            <div data-reveal-group class="min-w-0 space-y-3 sm:space-y-4 lg:col-span-2">
                 @foreach ($contactItems as $item)
                     <div class="flex gap-4 rounded-2xl bg-white p-4 shadow-xs ring-1 ring-earth-200/70 transition duration-300 hover:shadow-lg hover:ring-sun-400/50 sm:p-5">
                         <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-forest-600 to-forest-800 text-sun-300 ring-1 ring-sun-400/30"><x-icon :name="$item['icon']" /></span>
@@ -64,7 +64,7 @@
                 @endif
             </div>
 
-            <div class="min-w-0 lg:col-span-3">
+            <div data-reveal style="--d: 150ms" class="min-w-0 lg:col-span-3">
                 <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 p-6 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30 sm:p-12">
                     <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sun-300 via-sun-500 to-sun-300"></div>
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-300 uppercase">Hubungi Kami</p>
@@ -110,7 +110,7 @@
         </div>
 
         @if ($site['map_embed_url'])
-            <div class="mt-10 overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(26,56,36,0.35)] ring-1 ring-sun-400/30 sm:mt-14">
+            <div data-reveal class="mt-10 overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(26,56,36,0.35)] ring-1 ring-sun-400/30 sm:mt-14">
                 <iframe src="{{ $site['map_embed_url'] }}" title="Peta lokasi sekretariat" class="h-64 w-full sm:h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
         @endif

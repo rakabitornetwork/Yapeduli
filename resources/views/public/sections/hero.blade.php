@@ -6,7 +6,7 @@
         <div class="absolute inset-0 -z-20 bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950"></div>
         <div class="absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-forest-500/20 blur-3xl"></div>
         <div class="absolute -bottom-48 -left-32 -z-10 size-[30rem] rounded-full bg-sea-500/15 blur-3xl"></div>
-        <svg class="absolute inset-x-0 bottom-0 -z-10 w-full text-earth-50" viewBox="0 0 1440 120" fill="currentColor" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120 26 240 40 360 32s240-40 360-48 240 8 360 24 240 24 360 8v40H0z" opacity=".08"/><path d="M0 96c160-24 320-32 480-16s320 40 480 40 320-24 480-40v40H0z"/></svg>
+        <svg class="absolute inset-x-0 -bottom-px -z-10 block h-12 w-full text-earth-50 sm:h-16 lg:h-24" viewBox="0 0 1440 120" fill="currentColor" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64c120 26 240 40 360 32s240-40 360-48 240 8 360 24 240 24 360 8v40H0z" opacity=".08"/><path d="M0 96c160-24 320-32 480-16s320 40 480 40 320-24 480-40v40H0z"/></svg>
     @endif
 
     <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

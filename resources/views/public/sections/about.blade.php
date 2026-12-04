@@ -1,4 +1,4 @@
-<section id="tentang" class="scroll-mt-16 bg-earth-50 py-16 sm:py-28">
+<section id="tentang" class="relative -mt-px scroll-mt-16 bg-earth-50 py-16 sm:py-28">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
             <p class="text-sm font-bold tracking-[0.2em] text-forest-600 uppercase">Tentang Kami</p>

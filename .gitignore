@@ -21,3 +21,9 @@ Homestead.yaml
 Homestead.json
 /.vagrant
 .phpunit.result.cache
+
+# Dokumen sumber internal (berisi data pribadi: NIK, dll.) — jangan di-commit
+/bahan/
+
+# Pengaturan lokal Claude Code
+.claude/settings.local.json

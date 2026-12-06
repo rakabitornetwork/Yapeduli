@@ -118,16 +118,16 @@
             <div x-cloak x-show="show"
                  x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-x-8 opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
                  x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-8 opacity-0"
-                 class="pointer-events-auto relative overflow-hidden rounded-2xl border border-forest-200 bg-white shadow-xl shadow-forest-950/15 ring-1 ring-black/5">
+                 class="pointer-events-auto relative overflow-hidden rounded-2xl bg-gradient-to-br from-forest-600 via-forest-700 to-forest-900 text-white shadow-xl shadow-forest-950/30 ring-1 ring-sun-400/40">
                 <div class="flex items-start gap-3 px-4 py-3.5">
-                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-forest-100 text-forest-700"><x-icon name="check" class="size-4" /></span>
+                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-sun-400 text-forest-950 shadow-sm"><x-icon name="check" class="size-4" /></span>
                     <div class="min-w-0 flex-1 pt-0.5">
-                        <p class="text-sm font-bold text-forest-900">Berhasil</p>
-                        <p class="mt-0.5 text-sm text-earth-700">{{ session('status') }}</p>
+                        <p class="text-sm font-bold text-white">Berhasil</p>
+                        <p class="mt-0.5 text-sm text-forest-50">{{ session('status') }}</p>
                     </div>
-                    <button type="button" @click="hide()" class="rounded-lg p-1 text-earth-500 hover:bg-earth-100" aria-label="Tutup"><x-icon name="close" class="size-4" /></button>
+                    <button type="button" @click="hide()" class="rounded-lg p-1 text-forest-100 hover:bg-white/15 hover:text-white" aria-label="Tutup"><x-icon name="close" class="size-4" /></button>
                 </div>
-                <div class="h-1 origin-left bg-gradient-to-r from-forest-500 to-sun-400" style="transition: transform 5s linear" x-init="$nextTick(() => requestAnimationFrame(() => $el.style.transform = 'scaleX(0)'))"></div>
+                <div class="h-1 origin-left bg-gradient-to-r from-sun-300 to-sun-500" style="transition: transform 5s linear" x-init="$nextTick(() => requestAnimationFrame(() => $el.style.transform = 'scaleX(0)'))"></div>
             </div>
         </div>
     @endif

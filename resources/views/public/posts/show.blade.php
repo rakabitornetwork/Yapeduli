@@ -1,7 +1,7 @@
 <x-layouts.public :title="$post->title" :description="$post->summary" :image="$post->cover_image_url">
     <article>
-        <header class="bg-forest-900 pt-32 pb-14 text-white">
-            <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <header @class(['bg-forest-900 pt-32 text-white', 'pb-14' => ! $post->cover_image_url, 'pb-28 sm:pb-36' => $post->cover_image_url])>
+            <div class="mx-auto max-w-4xl px-6 sm:px-8">
                 <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-200 hover:text-white"><x-icon name="arrow-left" class="size-4" /> Semua Berita</a>
                 <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
                     @if ($post->category)
@@ -18,14 +18,14 @@
             </div>
         </header>
 
-        <div class="bg-earth-50 pb-20">
-            <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="flow-root bg-earth-50 pb-20">
+            <div class="mx-auto max-w-4xl px-6 sm:px-8">
                 @if ($post->cover_image_url)
-                    <img src="{{ $post->cover_image_url }}" alt="{{ $post->title }}" class="relative -mt-2 aspect-video w-full rounded-b-3xl object-cover shadow-lg">
+                    <img src="{{ $post->cover_image_url }}" alt="{{ $post->title }}" class="relative z-10 -mt-20 aspect-video w-full rounded-3xl object-cover shadow-2xl shadow-forest-950/30 ring-1 ring-black/5 sm:-mt-28">
                 @endif
 
                 @if ($post->content)
-                    <div class="prose-content pt-12 text-lg">{!! $post->content !!}</div>
+                    <div class="prose-content pt-10 text-[17px] sm:pt-14 sm:text-lg">{!! $post->content !!}</div>
                 @endif
 
                 <div class="mt-12 flex flex-col gap-6 border-t border-earth-200 pt-8 sm:flex-row sm:items-center sm:justify-between">

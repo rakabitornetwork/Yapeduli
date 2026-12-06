@@ -1,4 +1,4 @@
-<section id="program" class="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-white via-earth-50/60 to-white py-20 sm:py-32" x-data="{ active: null }" @keydown.escape.window="active = null">
+<section id="program" class="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-white via-earth-50/60 to-white py-20 sm:py-32" x-data="{ active: null }" x-effect="document.documentElement.classList.toggle('overflow-hidden', active !== null)" @keydown.escape.window="active = null">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <x-public.section-heading eyebrow="Program Kerja" title="Pilar Kegiatan Kami" subtitle="Tindakan nyata untuk menjaga bumi, dari penghijauan hingga pemberdayaan masyarakat." />
 
@@ -32,8 +32,8 @@
     </div>
 
     @foreach ($programs as $program)
-        <div x-cloak x-show="active === {{ $loop->index }}" x-transition.opacity class="fixed inset-0 z-[60] flex items-end justify-center bg-forest-950/70 p-0 backdrop-blur-sm sm:items-center sm:p-6" @click.self="active = null" role="dialog" aria-modal="true" aria-label="{{ $program->title }}">
-            <div x-show="active === {{ $loop->index }}" x-transition class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border-t-4 border-sun-400 bg-white shadow-2xl sm:rounded-3xl">
+        <div x-cloak x-show="active === {{ $loop->index }}" x-transition.opacity class="fixed inset-0 z-[60] flex items-center justify-center bg-forest-950/70 p-4 backdrop-blur-sm sm:p-6" @click.self="active = null" role="dialog" aria-modal="true" aria-label="{{ $program->title }}">
+            <div x-show="active === {{ $loop->index }}" x-transition class="max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border-t-4 border-sun-400 bg-white shadow-2xl sm:max-h-[90vh]">
                 @if ($program->image_url)
                     <img src="{{ $program->image_url }}" alt="" class="aspect-video w-full object-cover">
                 @endif

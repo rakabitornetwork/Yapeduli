@@ -91,7 +91,34 @@
 <div class="relative overflow-hidden bg-gradient-to-b from-white via-earth-50/60 to-white py-16 sm:py-24">
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if ($about['missions'])
-            @php $collapsedMissionCount = 4; @endphp
+            @php
+                $collapsedMissionCount = 4;
+                $missionIconKeywords = [
+                    'hand-heart' => ['donasi', 'kepedulian sosial', 'filantropi'],
+                    'handshake' => ['kemitraan', 'kolaborasi', 'kerja sama', 'kerjasama'],
+                    'eye' => ['pengawasan', 'advokasi', 'monitoring'],
+                    'sprout' => ['generasi', 'regenerasi'],
+                    'waves' => ['pesisir', 'laut', 'pantai', 'mangrove'],
+                    'factory' => ['limbah', 'industri', 'polusi'],
+                    'recycle' => ['sampah', 'daur ulang'],
+                    'book' => ['pendidikan', 'edukasi', 'pelatihan'],
+                    'megaphone' => ['kesadaran', 'sosialisasi', 'kampanye'],
+                    'tree' => ['penghijauan', 'pohon', 'penanaman'],
+                ];
+                $missionIcon = function (string $mission) use ($missionIconKeywords): string {
+                    $text = mb_strtolower($mission);
+
+                    foreach ($missionIconKeywords as $icon => $keywords) {
+                        foreach ($keywords as $keyword) {
+                            if (str_contains($text, $keyword)) {
+                                return $icon;
+                            }
+                        }
+                    }
+
+                    return 'leaf';
+                };
+            @endphp
             <div x-data="{ showAllMissions: false }">
                 <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Komitmen Kami</p>
@@ -104,7 +131,7 @@
                             @if ($loop->index >= $collapsedMissionCount) :class="{ 'max-sm:hidden': ! showAllMissions }" @endif>
                             <div class="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-sun-400 to-sun-300 transition duration-500 group-hover:scale-x-100"></div>
                             <span class="pointer-events-none absolute -top-3 right-3 font-display text-7xl leading-none font-semibold text-sun-500/15 tabular-nums select-none sm:text-8xl">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            <span class="relative grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 text-sun-300 shadow-md shadow-forest-900/20 ring-1 ring-sun-400/40"><x-icon name="leaf" class="size-5" /></span>
+                            <span class="relative grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 text-sun-300 shadow-md shadow-forest-900/20 ring-1 ring-sun-400/40"><x-icon :name="$missionIcon($mission)" class="size-6" /></span>
                             <p class="relative mt-4 text-[15px] leading-[1.75] text-earth-800 sm:text-base">{{ $mission }}</p>
                         </li>
                     @endforeach

@@ -14,7 +14,7 @@ class UpdateLandingSectionsRequest extends FormRequest
      */
     public const TEXT_KEYS = [
         'hero_badge', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta_url',
-        'about_intro', 'about_history', 'vision', 'motto', 'legal_summary',
+        'about_intro', 'about_image_caption', 'about_history', 'vision', 'motto', 'legal_summary',
     ];
 
     /**
@@ -51,6 +51,9 @@ class UpdateLandingSectionsRequest extends FormRequest
             'hero_cta_url' => ['nullable', 'string', 'max:255'],
             'hero_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
             'remove_hero_image' => ['nullable', 'boolean'],
+            'about_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_about_image' => ['nullable', 'boolean'],
+            'about_image_caption' => ['nullable', 'string', 'max:160'],
             'about_intro' => ['nullable', 'string', 'max:3000'],
             'about_history' => ['nullable', 'string', 'max:10000'],
             'vision' => ['nullable', 'string', 'max:2000'],

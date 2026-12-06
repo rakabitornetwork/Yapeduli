@@ -5,6 +5,8 @@ namespace Tests\Feature\Http\Controllers\Admin;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class LandingSectionControllerTest extends TestCase
@@ -42,5 +44,40 @@ class LandingSectionControllerTest extends TestCase
             ->get(route('admin.landing.edit'))
             ->assertOk()
             ->assertSee('Misi pertama yang tersimpan');
+    }
+
+    public function test_uploads_replaces_and_removes_the_about_image(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create();
+
+        $this->actingAs($admin)->put(route('admin.landing.update'), [
+            'about_image' => UploadedFile::fake()->image('tentang.jpg', 1600, 900),
+            'about_image_caption' => 'Kegiatan tanam pohon',
+            'sections' => ['about' => '1'],
+        ])->assertSessionHasNoErrors();
+
+        $firstPath = Setting::valueOf('about_image');
+        Storage::disk('public')->assertExists($firstPath);
+
+        $this->get(route('home'))->assertSee('Kegiatan tanam pohon')->assertSee('storage/'.$firstPath, false);
+
+        $this->actingAs($admin)->put(route('admin.landing.update'), [
+            'about_image' => UploadedFile::fake()->image('baru.png', 1600, 900),
+        ]);
+
+        Storage::disk('public')->assertMissing($firstPath);
+        Storage::disk('public')->assertExists(Setting::valueOf('about_image'));
+
+        $this->actingAs($admin)->put(route('admin.landing.update'), ['remove_about_image' => '1']);
+
+        $this->assertNull(Setting::valueOf('about_image'));
+    }
+
+    public function test_rejects_an_about_image_that_is_not_an_image(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.landing.update'), ['about_image' => UploadedFile::fake()->create('x.pdf', 10, 'application/pdf')])
+            ->assertSessionHasErrors('about_image');
     }
 }

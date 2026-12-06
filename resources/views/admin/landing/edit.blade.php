@@ -32,6 +32,8 @@
 
         <x-admin.card title="Tentang Kami">
             <div class="grid gap-5">
+                <x-admin.image-input name="about_image" label="Foto Tentang Kami" :current="\App\Models\Setting::imageUrl('about_image')" help="Rekomendasi: foto lanskap rasio 16:9, ukuran 1600×900 piksel (minimal 1200×675). Format JPG/PNG/WEBP, maksimal 5 MB. Bagian tepi bisa terpotong sedikit, jadi letakkan objek utama di tengah foto." />
+                <x-admin.input name="about_image_caption" label="Keterangan Foto (opsional)" :value="$settings['about_image_caption'] ?? null" help="Singkat, maksimal 160 karakter. Tampil di bagian bawah foto." />
                 <x-admin.textarea name="about_intro" label="Ringkasan / Tujuan Yayasan" :value="$settings['about_intro'] ?? null" rows="4" />
                 <x-admin.textarea name="about_history" label="Sejarah Singkat" :value="$settings['about_history'] ?? null" rows="8" help="Pisahkan paragraf dengan baris kosong." />
                 <x-admin.textarea name="vision" label="Visi" :value="$settings['vision'] ?? null" rows="3" />

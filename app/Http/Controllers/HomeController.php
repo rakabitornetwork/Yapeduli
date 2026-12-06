@@ -18,6 +18,8 @@ class HomeController extends Controller
     {
         $about = [
             'intro' => Setting::valueOf('about_intro'),
+            'image' => Setting::imageUrl('about_image'),
+            'image_caption' => Setting::valueOf('about_image_caption'),
             'history' => Setting::valueOf('about_history'),
             'vision' => Setting::valueOf('vision'),
             'missions' => Setting::listOf('missions'),

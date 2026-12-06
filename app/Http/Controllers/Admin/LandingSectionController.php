@@ -43,6 +43,7 @@ class LandingSectionController extends Controller
         Setting::putMany([
             ...$request->safe()->only(UpdateLandingSectionsRequest::TEXT_KEYS),
             'hero_image' => $this->syncImage($request, 'hero_image', 'hero', Setting::valueOf('hero_image')),
+            'about_image' => $this->syncImage($request, 'about_image', 'about', Setting::valueOf('about_image')),
             'missions' => array_values(array_filter($validated['missions'] ?? [], fn (?string $mission): bool => filled($mission))),
             'values' => $this->filledRows($validated['values'] ?? [], 'title'),
             'legal_items' => $this->filledRows($validated['legal_items'] ?? [], 'label'),

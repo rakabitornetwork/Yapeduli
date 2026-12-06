@@ -20,6 +20,15 @@
             </div>
         </div>
 
+        @if ($about['image'])
+            <figure data-reveal class="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[1.5rem] bg-forest-900 shadow-[0_30px_60px_-30px_rgba(26,56,36,0.45)] ring-1 ring-sun-400/30 sm:mt-16 sm:rounded-[2rem]">
+                <img src="{{ $about['image'] }}" alt="{{ $about['image_caption'] ?: $site['name'] }}" loading="lazy" class="aspect-video w-full object-cover">
+                @if ($about['image_caption'])
+                    <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/85 to-transparent px-5 pt-12 pb-4 text-sm font-medium text-white sm:px-8 sm:pb-6 sm:text-base">{{ $about['image_caption'] }}</figcaption>
+                @endif
+            </figure>
+        @endif
+
         @if ($about['history'] || $about['vision'])
             <div data-reveal-group class="mt-12 grid gap-6 sm:mt-20 sm:gap-8 lg:grid-cols-5">
                 @if ($about['history'])

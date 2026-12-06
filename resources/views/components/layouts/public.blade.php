@@ -190,10 +190,10 @@
             @endif
         </div>
         <div class="relative border-t border-white/10">
-            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-forest-300 sm:flex-row sm:px-6 lg:px-8">
-                <p>&copy; {{ date('Y') }} {{ $site['name'] }}. Hak cipta dilindungi.</p>
-                <a href="{{ route('admin.login') }}" class="hover:text-white">Admin</a>
-            </div>
+            <p class="mx-auto max-w-7xl px-4 py-6 text-center text-xs leading-relaxed text-forest-300 sm:px-6 sm:text-sm lg:px-8">
+                <span class="block sm:inline">&copy; {{ date('Y') }} {{ $site['name'] }}.</span>
+                <span class="block sm:inline">Hak cipta dilindungi.</span>
+            </p>
         </div>
     </footer>
 

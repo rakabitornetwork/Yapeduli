@@ -1,7 +1,7 @@
-<section id="tentang" class="relative -mt-px scroll-mt-16">
-<div class="relative overflow-hidden bg-gradient-to-b from-earth-50 to-white pt-20 pb-16 sm:pt-32 sm:pb-24">
+<section id="tentang" class="relative -mt-px scroll-mt-16 overflow-hidden bg-gradient-to-b from-earth-50 via-white to-earth-50 py-20 sm:py-32">
     <div class="pointer-events-none absolute -top-32 -left-40 size-[34rem] rounded-full bg-forest-100/60 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute top-1/2 -right-48 size-[30rem] rounded-full bg-sun-300/15 blur-3xl" aria-hidden="true"></div>
+
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
             <div class="flex items-center justify-center gap-4 text-sun-600">
@@ -28,14 +28,9 @@
                 @endif
             </figure>
         @endif
-    </div>
-</div>
 
-@if ($about['history'])
-<div class="relative overflow-hidden bg-gradient-to-b from-white to-forest-50 py-14 sm:py-24">
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if ($about['history'])
-            <article data-reveal class="relative overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-30px_rgba(26,56,36,0.25)] ring-1 ring-earth-200/70">
+            <article data-reveal class="relative mt-12 overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-30px_rgba(26,56,36,0.25)] ring-1 ring-earth-200/70 sm:mt-20">
                 <div class="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-sun-300 via-sun-500 to-sun-300"></div>
                 <div @class(['grid', 'lg:grid-cols-5' => $about['history_image']])>
                     @if ($about['history_image'])
@@ -56,20 +51,17 @@
                 </div>
             </article>
         @endif
-    </div>
-</div>
-@endif
 
-@if ($about['vision'])
-<div class="relative overflow-hidden bg-gradient-to-b from-forest-50 via-forest-900 via-[14%] to-forest-950 pt-28 pb-20 sm:pt-44 sm:pb-32">
-    <div class="pointer-events-none absolute top-24 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-sun-400/10 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -right-24 bottom-0 size-80 rounded-full bg-forest-500/25 blur-3xl" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        @if ($about['history'] && $about['vision'])
+            <x-public.divider data-reveal class="my-12 sm:my-16" />
+        @endif
+
         @if ($about['vision'])
-            <article data-reveal class="relative isolate px-2 text-center text-white sm:px-10">
+            <article data-reveal @class(['relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 px-6 py-12 text-center text-white shadow-[0_40px_80px_-30px_rgba(13,31,19,0.7)] ring-1 ring-sun-400/40 sm:px-16 sm:py-20', 'mt-12 sm:mt-20' => ! $about['history']])>
                 <div class="pointer-events-none absolute -top-28 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full bg-sun-400/15 blur-3xl"></div>
                 <div class="pointer-events-none absolute -right-24 -bottom-32 -z-10 size-80 rounded-full bg-forest-500/30 blur-3xl"></div>
                 <span class="pointer-events-none absolute top-0 left-4 -z-10 font-display text-[12rem] leading-none text-white/[0.06] select-none sm:left-12 sm:text-[18rem]" aria-hidden="true">“</span>
+                <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-sun-400 to-transparent"></div>
                 <p class="text-xs font-bold tracking-[0.3em] text-sun-300 uppercase">Arah Perjuangan</p>
                 <h3 class="mt-3 font-display text-3xl font-semibold sm:text-5xl">Visi Kami</h3>
                 <div class="mx-auto mt-6 h-px w-20 bg-gradient-to-r from-transparent via-sun-400 to-transparent"></div>
@@ -82,16 +74,11 @@
                 @endif
             </article>
         @endif
-    </div>
-</div>
-@endif
 
-@if ($about['missions'])
-<div class="relative overflow-hidden bg-gradient-to-b from-forest-950 via-earth-50 via-[14%] to-white pt-28 pb-16 sm:pt-44 sm:pb-24">
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if ($about['missions'])
             @php $collapsedMissionCount = 4; @endphp
-            <div x-data="{ showAllMissions: false }">
+            <x-public.divider data-reveal class="mt-16 sm:mt-28" />
+            <div class="mt-12 sm:mt-20" x-data="{ showAllMissions: false }">
                 <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Komitmen Kami</p>
                     <h3 class="mt-2 font-display text-3xl font-semibold text-forest-950 sm:text-5xl">Misi Kami</h3>
@@ -116,15 +103,10 @@
                 @endif
             </div>
         @endif
-    </div>
-</div>
-@endif
 
-@if ($about['values'])
-<div class="relative overflow-hidden bg-gradient-to-b from-white to-earth-100 py-16 sm:py-24">
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if ($about['values'])
-            <div>
+            <x-public.divider data-reveal class="mt-16 sm:mt-28" />
+            <div class="mt-12 sm:mt-20">
                 <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Prinsip Kami</p>
                     <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-4xl">Nilai-Nilai Kami</h3>
@@ -143,15 +125,9 @@
                 </div>
             </div>
         @endif
-    </div>
-</div>
-@endif
 
-@if ($about['legal_items'] || $about['legal_summary'])
-<div class="relative overflow-hidden bg-gradient-to-b from-earth-100 to-earth-50 pt-4 pb-20 sm:pb-32">
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         @if ($about['legal_items'] || $about['legal_summary'])
-            <div data-reveal class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-900 to-forest-950 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30">
+            <div data-reveal class="relative mt-16 overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-900 to-forest-950 text-white shadow-[0_30px_60px_-25px_rgba(13,31,19,0.6)] ring-1 ring-sun-400/30 sm:mt-28">
                 <div class="pointer-events-none absolute -top-20 -left-20 size-64 rounded-full bg-sun-400/10 blur-3xl"></div>
                 <div class="relative grid lg:grid-cols-5">
                     <div class="p-7 sm:p-12 lg:col-span-2">
@@ -176,6 +152,4 @@
             </div>
         @endif
     </div>
-</div>
-@endif
 </section>

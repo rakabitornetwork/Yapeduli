@@ -44,24 +44,24 @@
     </section>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
-        <x-admin.card title="Pesan Terbaru">
+        <x-admin.card title="Pesan Terbaru" class="min-w-0">
             @forelse ($latestMessages as $message)
-                <a href="{{ route('admin.messages.show', $message) }}" class="-mx-2 flex items-start gap-3 rounded-lg px-2 py-2.5 hover:bg-earth-50">
+                <a href="{{ route('admin.messages.show', $message) }}" class="-mx-2 flex min-w-0 items-start gap-3 rounded-lg px-2 py-2.5 hover:bg-earth-50">
                     <span @class(['mt-1.5 size-2 shrink-0 rounded-full', 'bg-sun-500' => ! $message->read_at, 'bg-earth-200' => $message->read_at])></span>
                     <span class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-semibold text-forest-900">{{ $message->name }} <span class="font-normal text-earth-500">· {{ $message->subject ?: 'Tanpa subjek' }}</span></span>
                         <span class="block truncate text-sm text-earth-600">{{ $message->message }}</span>
                     </span>
-                    <span class="text-xs whitespace-nowrap text-earth-500">{{ $message->created_at->diffForHumans() }}</span>
+                    <span class="shrink-0 text-xs whitespace-nowrap text-earth-500">{{ $message->created_at->diffForHumans() }}</span>
                 </a>
             @empty
                 <p class="text-sm text-earth-600">Belum ada pesan masuk.</p>
             @endforelse
         </x-admin.card>
 
-        <x-admin.card title="Artikel Terbaru">
+        <x-admin.card title="Artikel Terbaru" class="min-w-0">
             @forelse ($latestPosts as $post)
-                <a href="{{ route('admin.posts.edit', $post) }}" class="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-earth-50">
+                <a href="{{ route('admin.posts.edit', $post) }}" class="-mx-2 flex min-w-0 items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-earth-50">
                     <span class="min-w-0 flex-1 truncate text-sm font-semibold text-forest-900">{{ $post->title }}</span>
                     <x-admin.status-badge :active="$post->status === \App\Enums\PostStatus::Published" on="Published" off="Draft" />
                 </a>

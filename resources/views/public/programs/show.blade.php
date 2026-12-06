@@ -4,7 +4,7 @@
             <img src="{{ $program->image_url }}" alt="" class="absolute inset-0 size-full object-cover opacity-25">
         @endif
         <div class="absolute -top-24 -right-24 size-96 rounded-full bg-forest-500/20 blur-3xl"></div>
-        <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}#program" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-200 hover:text-white"><x-icon name="arrow-left" class="size-4" /> Semua Program</a>
             <div class="mt-6 flex items-center gap-4">
                 <span class="grid size-14 place-items-center rounded-2xl bg-sun-400 text-forest-950"><x-icon :name="$program->icon ?: 'leaf'" class="size-7" /></span>

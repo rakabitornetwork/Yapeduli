@@ -20,4 +20,18 @@ class DashboardControllerTest extends TestCase
             ->assertOk()
             ->assertSee('Pengirim Baru');
     }
+
+    public function test_shows_a_quick_action_that_opens_the_new_article_form(): void
+    {
+        $admin = User::factory()->create();
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Aksi Cepat')
+            ->assertSee('Tulis Artikel Baru')
+            ->assertSee(route('admin.posts.create'), false);
+
+        $this->actingAs($admin)->get(route('admin.posts.create'))->assertOk();
+    }
 }

@@ -12,6 +12,24 @@
         ];
     @endphp
 
+    <section aria-labelledby="aksi-cepat" class="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 p-5 text-white shadow-lg shadow-forest-900/20 ring-1 ring-sun-400/30 sm:p-6">
+        <div class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-sun-400/15 blur-3xl"></div>
+        <x-icon name="newspaper" class="pointer-events-none absolute -right-3 -bottom-6 size-32 rotate-12 text-white/[0.06]" />
+        <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4">
+                <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sun-300 to-sun-500 text-forest-950 shadow-md shadow-sun-500/25"><x-icon name="edit" class="size-6" /></span>
+                <div>
+                    <p id="aksi-cepat" class="text-xs font-bold tracking-[0.2em] text-sun-300 uppercase">Aksi Cepat</p>
+                    <p class="mt-1 text-lg font-semibold">Bagikan kabar terbaru yayasan</p>
+                    <p class="text-sm text-forest-200">Tulis berita, artikel, atau laporan kegiatan baru.</p>
+                </div>
+            </div>
+            <a href="{{ route('admin.posts.create') }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sun-300 to-sun-500 px-6 py-3 text-sm font-bold text-forest-950 shadow-lg shadow-sun-500/20 transition hover:-translate-y-0.5 hover:shadow-xl">
+                <x-icon name="plus" class="size-4" /> Tulis Artikel Baru
+            </a>
+        </div>
+    </section>
+
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($cards as $card)
             <a href="{{ route($card['route']) }}" class="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br {{ $card['tone'] }} p-5 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl">

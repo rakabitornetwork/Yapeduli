@@ -38,7 +38,7 @@
                     @endif
                     <div class="flex items-center gap-2 text-sm font-semibold text-earth-700">
                         Bagikan:
-                        <a href="https://wa.me/?text={{ rawurlencode($post->title.' '.url()->current()) }}" target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-earth-200 hover:bg-forest-50" aria-label="Bagikan ke WhatsApp"><x-icon name="whatsapp" class="size-4" /></a>
+                        <a href="https://wa.me/?text={{ rawurlencode($post->title.' '.url()->current()) }}" target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full bg-white text-[#25D366] ring-1 ring-earth-200 hover:bg-forest-50" aria-label="Bagikan ke WhatsApp"><x-icon name="whatsapp" class="size-4" /></a>
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ rawurlencode(url()->current()) }}" target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-earth-200 hover:bg-forest-50" aria-label="Bagikan ke Facebook"><x-icon name="facebook" class="size-4" /></a>
                         <a href="https://x.com/intent/post?text={{ rawurlencode($post->title) }}&url={{ rawurlencode(url()->current()) }}" target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-earth-200 hover:bg-forest-50" aria-label="Bagikan ke X"><x-icon name="x" class="size-4" /></a>
                     </div>

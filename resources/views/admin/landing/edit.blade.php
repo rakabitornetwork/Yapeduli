@@ -35,6 +35,7 @@
                 <x-admin.image-input name="about_image" label="Foto Tentang Kami" :current="\App\Models\Setting::imageUrl('about_image')" help="Rekomendasi: foto lanskap rasio 16:9, ukuran 1600×900 piksel (minimal 1200×675). Format JPG/PNG/WEBP, maksimal 5 MB. Bagian tepi bisa terpotong sedikit, jadi letakkan objek utama di tengah foto." />
                 <x-admin.input name="about_image_caption" label="Keterangan Foto (opsional)" :value="$settings['about_image_caption'] ?? null" help="Singkat, maksimal 160 karakter. Tampil di bagian bawah foto." />
                 <x-admin.textarea name="about_intro" label="Ringkasan / Tujuan Yayasan" :value="$settings['about_intro'] ?? null" rows="4" />
+                <x-admin.image-input name="about_history_image" label="Foto Perjalanan Kami (Sejarah)" :current="\App\Models\Setting::imageUrl('about_history_image')" help="Rekomendasi: rasio 4:3, ukuran 1200×900 piksel (minimal 900×675). Format JPG/PNG/WEBP, maksimal 5 MB. Tampil di samping teks sejarah; di HP tampil di atas teks." />
                 <x-admin.textarea name="about_history" label="Sejarah Singkat" :value="$settings['about_history'] ?? null" rows="8" help="Pisahkan paragraf dengan baris kosong." />
                 <x-admin.textarea name="vision" label="Visi" :value="$settings['vision'] ?? null" rows="3" />
                 <x-admin.input name="motto" label="Semboyan" :value="$settings['motto'] ?? null" />

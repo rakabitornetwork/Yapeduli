@@ -21,6 +21,7 @@ class HomeController extends Controller
             'image' => Setting::imageUrl('about_image'),
             'image_caption' => Setting::valueOf('about_image_caption'),
             'history' => Setting::valueOf('about_history'),
+            'history_image' => Setting::imageUrl('about_history_image'),
             'vision' => Setting::valueOf('vision'),
             'missions' => Setting::listOf('missions'),
             'values' => Setting::listOf('values'),

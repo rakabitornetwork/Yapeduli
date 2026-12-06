@@ -80,4 +80,20 @@ class LandingSectionControllerTest extends TestCase
             ->put(route('admin.landing.update'), ['about_image' => UploadedFile::fake()->create('x.pdf', 10, 'application/pdf')])
             ->assertSessionHasErrors('about_image');
     }
+
+    public function test_uploads_and_shows_the_history_image_beside_the_history_text(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())->put(route('admin.landing.update'), [
+            'about_history' => 'Awal mula yayasan berdiri.',
+            'about_history_image' => UploadedFile::fake()->image('sejarah.jpg', 1200, 900),
+            'sections' => ['about' => '1'],
+        ])->assertSessionHasNoErrors();
+
+        $path = Setting::valueOf('about_history_image');
+        Storage::disk('public')->assertExists($path);
+
+        $this->get(route('home'))->assertSee('Awal mula yayasan berdiri.')->assertSee('storage/'.$path, false);
+    }
 }

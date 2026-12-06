@@ -53,6 +53,8 @@ class UpdateLandingSectionsRequest extends FormRequest
             'remove_hero_image' => ['nullable', 'boolean'],
             'about_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remove_about_image' => ['nullable', 'boolean'],
+            'about_history_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_about_history_image' => ['nullable', 'boolean'],
             'about_image_caption' => ['nullable', 'string', 'max:160'],
             'about_intro' => ['nullable', 'string', 'max:3000'],
             'about_history' => ['nullable', 'string', 'max:10000'],

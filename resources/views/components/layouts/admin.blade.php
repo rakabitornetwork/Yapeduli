@@ -95,14 +95,6 @@
         </header>
 
         <main class="mx-auto max-w-6xl px-4 py-8 sm:px-8">
-            @if (session('status'))
-                <div x-data="{ show: true }" x-show="show" x-transition class="mb-6 flex items-start gap-3 rounded-xl border border-forest-200 bg-forest-50 px-4 py-3 text-sm text-forest-800">
-                    <x-icon name="check" class="mt-0.5 size-4" />
-                    <p class="flex-1">{{ session('status') }}</p>
-                    <button type="button" @click="show = false" aria-label="Tutup"><x-icon name="close" class="size-4" /></button>
-                </div>
-            @endif
-
             @if ($errors->any())
                 <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
                     <p class="font-semibold">Periksa kembali isian Anda:</p>
@@ -117,6 +109,28 @@
             {{ $slot }}
         </main>
     </div>
+
+    @if (session('status'))
+        <div x-data="{ show: false, timer: null, hide() { this.show = false; clearTimeout(this.timer); } }"
+             x-init="$nextTick(() => { show = true; timer = setTimeout(() => hide(), 5000) })"
+             @mouseenter="clearTimeout(timer)" @mouseleave="timer = setTimeout(() => hide(), 2000)"
+             class="pointer-events-none fixed inset-x-4 top-4 z-[70] sm:left-auto sm:w-full sm:max-w-sm" role="status" aria-live="polite">
+            <div x-cloak x-show="show"
+                 x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-x-8 opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+                 x-transition:leave="transition duration-200 ease-in" x-transition:leave-start="translate-x-0 opacity-100" x-transition:leave-end="translate-x-8 opacity-0"
+                 class="pointer-events-auto relative overflow-hidden rounded-2xl border border-forest-200 bg-white shadow-xl shadow-forest-950/15 ring-1 ring-black/5">
+                <div class="flex items-start gap-3 px-4 py-3.5">
+                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-forest-100 text-forest-700"><x-icon name="check" class="size-4" /></span>
+                    <div class="min-w-0 flex-1 pt-0.5">
+                        <p class="text-sm font-bold text-forest-900">Berhasil</p>
+                        <p class="mt-0.5 text-sm text-earth-700">{{ session('status') }}</p>
+                    </div>
+                    <button type="button" @click="hide()" class="rounded-lg p-1 text-earth-500 hover:bg-earth-100" aria-label="Tutup"><x-icon name="close" class="size-4" /></button>
+                </div>
+                <div class="h-1 origin-left bg-gradient-to-r from-forest-500 to-sun-400" style="transition: transform 5s linear" x-init="$nextTick(() => requestAnimationFrame(() => $el.style.transform = 'scaleX(0)'))"></div>
+            </div>
+        </div>
+    @endif
 
     @stack('scripts')
 </body>

@@ -12,7 +12,20 @@
         ];
     @endphp
 
-    <section aria-labelledby="aksi-cepat" class="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 p-5 text-white shadow-lg shadow-forest-900/20 ring-1 ring-sun-400/30 sm:p-6">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach ($cards as $card)
+            <a href="{{ route($card['route']) }}" class="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br {{ $card['tone'] }} p-5 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <x-icon :name="$card['icon']" class="pointer-events-none absolute -right-4 -bottom-5 size-28 rotate-12 text-white/10 transition duration-500 group-hover:scale-110 group-hover:text-white/15" />
+                <span class="relative grid size-12 shrink-0 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur-sm"><x-icon :name="$card['icon']" class="size-6" /></span>
+                <span class="relative">
+                    <span class="block text-3xl leading-none font-bold">{{ $card['value'] }}</span>
+                    <span class="mt-1 block text-sm font-medium text-white/90">{{ $card['label'] }} @isset($card['note'])<span class="text-white/70">· {{ $card['note'] }}</span>@endisset</span>
+                </span>
+            </a>
+        @endforeach
+    </div>
+
+    <section aria-labelledby="aksi-cepat" class="relative mt-6 overflow-hidden rounded-2xl bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 p-5 text-white shadow-lg shadow-forest-900/20 ring-1 ring-sun-400/30 sm:p-6">
         <div class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-sun-400/15 blur-3xl"></div>
         <x-icon name="newspaper" class="pointer-events-none absolute -right-3 -bottom-6 size-32 rotate-12 text-white/[0.06]" />
         <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -29,19 +42,6 @@
             </a>
         </div>
     </section>
-
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        @foreach ($cards as $card)
-            <a href="{{ route($card['route']) }}" class="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br {{ $card['tone'] }} p-5 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                <x-icon :name="$card['icon']" class="pointer-events-none absolute -right-4 -bottom-5 size-28 rotate-12 text-white/10 transition duration-500 group-hover:scale-110 group-hover:text-white/15" />
-                <span class="relative grid size-12 shrink-0 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur-sm"><x-icon :name="$card['icon']" class="size-6" /></span>
-                <span class="relative">
-                    <span class="block text-3xl leading-none font-bold">{{ $card['value'] }}</span>
-                    <span class="mt-1 block text-sm font-medium text-white/90">{{ $card['label'] }} @isset($card['note'])<span class="text-white/70">· {{ $card['note'] }}</span>@endisset</span>
-                </span>
-            </a>
-        @endforeach
-    </div>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
         <x-admin.card title="Pesan Terbaru">

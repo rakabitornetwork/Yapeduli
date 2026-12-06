@@ -29,27 +29,8 @@
             </figure>
         @endif
 
-        @if ($about['vision'])
-            <article data-reveal class="relative isolate mt-12 overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 px-6 py-12 text-center text-white shadow-[0_40px_80px_-30px_rgba(13,31,19,0.7)] ring-1 ring-sun-400/40 sm:mt-20 sm:px-16 sm:py-20">
-                <div class="pointer-events-none absolute -top-28 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full bg-sun-400/15 blur-3xl"></div>
-                <div class="pointer-events-none absolute -right-24 -bottom-32 -z-10 size-80 rounded-full bg-forest-500/30 blur-3xl"></div>
-                <span class="pointer-events-none absolute top-0 left-4 -z-10 font-display text-[12rem] leading-none text-white/[0.06] select-none sm:left-12 sm:text-[18rem]" aria-hidden="true">“</span>
-                <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-sun-400 to-transparent"></div>
-                <p class="text-xs font-bold tracking-[0.3em] text-sun-300 uppercase">Arah Perjuangan</p>
-                <h3 class="mt-3 font-display text-3xl font-semibold sm:text-5xl">Visi Kami</h3>
-                <div class="mx-auto mt-6 h-px w-20 bg-gradient-to-r from-transparent via-sun-400 to-transparent"></div>
-                <p class="mx-auto mt-8 max-w-4xl font-display text-xl leading-[1.55] text-balance text-forest-50 sm:text-3xl sm:leading-[1.5]">“{{ $about['vision'] }}”</p>
-                @if ($about['motto'])
-                    <p class="mx-auto mt-10 inline-flex max-w-full items-center gap-3 rounded-full border border-sun-400/40 bg-white/5 px-5 py-2.5 text-[11px] font-bold tracking-[0.15em] text-sun-300 uppercase sm:text-[13px]">
-                        <x-icon name="leaf" class="size-4 shrink-0" />
-                        <span class="min-w-0 text-left">{{ $about['motto'] }}</span>
-                    </p>
-                @endif
-            </article>
-        @endif
-
         @if ($about['history'])
-            <article data-reveal class="relative mt-8 overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-30px_rgba(26,56,36,0.25)] ring-1 ring-earth-200/70 sm:mt-12">
+            <article data-reveal class="relative mt-12 overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-30px_rgba(26,56,36,0.25)] ring-1 ring-earth-200/70 sm:mt-20">
                 <div class="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-sun-300 via-sun-500 to-sun-300"></div>
                 <div @class(['grid', 'lg:grid-cols-5' => $about['history_image']])>
                     @if ($about['history_image'])
@@ -71,9 +52,33 @@
             </article>
         @endif
 
+        @if ($about['history'] && $about['vision'])
+            <x-public.divider data-reveal class="my-12 sm:my-16" />
+        @endif
+
+        @if ($about['vision'])
+            <article data-reveal @class(['relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-800 via-forest-900 to-forest-950 px-6 py-12 text-center text-white shadow-[0_40px_80px_-30px_rgba(13,31,19,0.7)] ring-1 ring-sun-400/40 sm:px-16 sm:py-20', 'mt-12 sm:mt-20' => ! $about['history']])>
+                <div class="pointer-events-none absolute -top-28 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full bg-sun-400/15 blur-3xl"></div>
+                <div class="pointer-events-none absolute -right-24 -bottom-32 -z-10 size-80 rounded-full bg-forest-500/30 blur-3xl"></div>
+                <span class="pointer-events-none absolute top-0 left-4 -z-10 font-display text-[12rem] leading-none text-white/[0.06] select-none sm:left-12 sm:text-[18rem]" aria-hidden="true">“</span>
+                <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-sun-400 to-transparent"></div>
+                <p class="text-xs font-bold tracking-[0.3em] text-sun-300 uppercase">Arah Perjuangan</p>
+                <h3 class="mt-3 font-display text-3xl font-semibold sm:text-5xl">Visi Kami</h3>
+                <div class="mx-auto mt-6 h-px w-20 bg-gradient-to-r from-transparent via-sun-400 to-transparent"></div>
+                <p class="mx-auto mt-8 max-w-4xl font-display text-xl leading-[1.55] text-balance text-forest-50 sm:text-3xl sm:leading-[1.5]">“{{ $about['vision'] }}”</p>
+                @if ($about['motto'])
+                    <p class="mx-auto mt-10 inline-flex max-w-full items-center gap-3 rounded-full border border-sun-400/40 bg-white/5 px-5 py-2.5 text-[11px] font-bold tracking-[0.15em] text-sun-300 uppercase sm:text-[13px]">
+                        <x-icon name="leaf" class="size-4 shrink-0" />
+                        <span class="min-w-0 text-left">{{ $about['motto'] }}</span>
+                    </p>
+                @endif
+            </article>
+        @endif
+
         @if ($about['missions'])
             @php $collapsedMissionCount = 4; @endphp
-            <div class="mt-16 sm:mt-28" x-data="{ showAllMissions: false }">
+            <x-public.divider data-reveal class="mt-16 sm:mt-28" />
+            <div class="mt-12 sm:mt-20" x-data="{ showAllMissions: false }">
                 <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Komitmen Kami</p>
                     <h3 class="mt-2 font-display text-3xl font-semibold text-forest-950 sm:text-5xl">Misi Kami</h3>
@@ -100,7 +105,8 @@
         @endif
 
         @if ($about['values'])
-            <div class="mt-16 sm:mt-28">
+            <x-public.divider data-reveal class="mt-16 sm:mt-28" />
+            <div class="mt-12 sm:mt-20">
                 <div data-reveal class="mx-auto max-w-2xl text-center">
                     <p class="text-xs font-bold tracking-[0.25em] text-sun-600 uppercase">Prinsip Kami</p>
                     <h3 class="mt-2 font-display text-2xl font-semibold text-forest-950 sm:text-4xl">Nilai-Nilai Kami</h3>

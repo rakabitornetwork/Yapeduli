@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\Visit;
 use App\Support\UserAgent;
+use App\Support\VisitorIp;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Lottery;
@@ -38,14 +39,15 @@ class RecordVisit
         }
 
         rescue(function () use ($request, $userAgent): void {
+            $ipAddress = VisitorIp::from($request);
             $referrer = (string) $request->headers->get('referer');
             $referrerHost = parse_url($referrer, PHP_URL_HOST) ?: null;
             $isExternal = $referrerHost !== null && $referrerHost !== $request->getHost();
 
             Visit::query()->create([
                 'visit_date' => now(Visit::TIMEZONE)->toDateString(),
-                'visitor_hash' => hash('sha256', $request->ip().'|'.$request->userAgent()),
-                'ip_address' => $request->ip(),
+                'visitor_hash' => hash('sha256', $ipAddress.'|'.$request->userAgent()),
+                'ip_address' => $ipAddress,
                 'device' => $userAgent->device(),
                 'os' => $userAgent->os(),
                 'browser' => $userAgent->browser(),

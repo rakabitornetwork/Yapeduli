@@ -9,6 +9,7 @@ use App\Models\Program;
 use App\Models\Setting;
 use App\Models\Statistic;
 use App\Models\TeamMember;
+use App\Support\VisitorIp;
 use App\Support\VisitorStatistics;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -55,7 +56,7 @@ class HomeController extends Controller
             'showContact' => Setting::isSectionVisible('contact'),
             'visitorCounter' => Setting::isSectionVisible('visitor_counter') ? [
                 'today' => $statistics->daily(1)->first()['visitors'],
-                'ip' => request()->ip(),
+                'ip' => VisitorIp::from(request()),
             ] : null,
         ]);
     }

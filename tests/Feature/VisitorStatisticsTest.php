@@ -76,6 +76,29 @@ class VisitorStatisticsTest extends TestCase
         $this->assertSame(2, $response->viewData('visitorCounter')['today']);
     }
 
+    #[DataProvider('cloudflareHeaderProvider')]
+    public function test_visitor_ip_comes_from_cloudflare_when_the_header_is_a_valid_address(string $header, string $expectedIp): void
+    {
+        $this->withServerVariables(['REMOTE_ADDR' => '192.168.22.1'])
+            ->withHeaders(['User-Agent' => self::ANDROID_CHROME, 'CF-Connecting-IP' => $header])
+            ->get('/')
+            ->assertSee($expectedIp);
+
+        $this->assertDatabaseHas('visits', ['ip_address' => $expectedIp]);
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function cloudflareHeaderProvider(): array
+    {
+        return [
+            'IPv4' => ['203.0.113.7', '203.0.113.7'],
+            'IPv6' => ['2001:db8::7', '2001:db8::7'],
+            'invalid value' => ['<script>', '192.168.22.1'],
+        ];
+    }
+
     public function test_landing_page_counter_is_shown_before_any_visit_is_counted(): void
     {
         $this->actingAs(User::factory()->create())->get('/')->assertSee('Pengunjung hari ini');

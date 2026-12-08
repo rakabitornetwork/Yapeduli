@@ -240,6 +240,7 @@ class DatabaseSeeder extends Seeder
             'section_team_visible' => '1',
             'section_partners_visible' => '1',
             'section_contact_visible' => '1',
+            'section_visitor_counter_visible' => '1',
         ]);
     }
 

@@ -31,6 +31,7 @@ class UpdateLandingSectionsRequest extends FormRequest
         'team' => 'Struktur Pengurus',
         'partners' => 'Mitra & Kolaborator',
         'contact' => 'Kontak',
+        'visitor_counter' => 'Penghitung Pengunjung',
     ];
 
     public function authorize(): bool

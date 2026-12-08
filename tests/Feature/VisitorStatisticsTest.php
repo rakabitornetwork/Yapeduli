@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\Visit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -61,6 +62,26 @@ class VisitorStatisticsTest extends TestCase
 
         $response->assertOk()->assertSee('203.0.113.7');
         $this->assertSame(['label' => 'Hari Ini', 'views' => 2, 'visitors' => 1], $response->viewData('summary')['today']);
+    }
+
+    public function test_landing_page_shows_visitor_count_without_visitor_details(): void
+    {
+        Visit::factory()->create(['ip_address' => '203.0.113.7']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Pengunjung hari ini')
+            ->assertDontSee('203.0.113.7');
+    }
+
+    public function test_landing_page_hides_the_counter_when_empty_or_switched_off(): void
+    {
+        $this->get('/')->assertDontSee('Pengunjung hari ini');
+
+        Visit::factory()->create();
+        Setting::putMany(['section_visitor_counter_visible' => '0']);
+
+        $this->get('/')->assertDontSee('Pengunjung hari ini');
     }
 
     public function test_guests_cannot_see_visitor_details(): void

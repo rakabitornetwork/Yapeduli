@@ -189,6 +189,7 @@
                 </div>
             @endif
         </div>
+        {{ $footerExtra ?? '' }}
         <div class="relative border-t border-white/10">
             <p class="mx-auto max-w-7xl px-4 py-6 text-center text-xs leading-relaxed text-forest-300 sm:px-6 sm:text-sm lg:px-8">
                 <span class="block sm:inline">&copy; {{ date('Y') }} {{ $site['name'] }}.</span>

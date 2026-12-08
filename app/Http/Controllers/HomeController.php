@@ -9,12 +9,13 @@ use App\Models\Program;
 use App\Models\Setting;
 use App\Models\Statistic;
 use App\Models\TeamMember;
+use App\Support\VisitorStatistics;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(VisitorStatistics $statistics): View
     {
         $about = [
             'intro' => Setting::valueOf('about_intro'),
@@ -52,6 +53,7 @@ class HomeController extends Controller
             'teamMembers' => $this->whenVisible('team', fn () => TeamMember::query()->visible()->get()->groupBy('group')),
             'partners' => $this->whenVisible('partners', fn () => Partner::query()->visible()->get()),
             'showContact' => Setting::isSectionVisible('contact'),
+            'visitorCounter' => Setting::isSectionVisible('visitor_counter') ? $statistics->summary() : null,
         ]);
     }
 

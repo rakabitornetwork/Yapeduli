@@ -2,6 +2,7 @@
 @php
     $menu = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'icon' => 'dashboard'],
+        ['label' => 'Statistik Pengunjung', 'route' => 'admin.visits.index', 'match' => 'admin.visits.*', 'icon' => 'globe'],
         ['heading' => 'Konten Landing Page'],
         ['label' => 'Pengaturan Umum', 'route' => 'admin.settings.edit', 'match' => 'admin.settings.*', 'icon' => 'settings'],
         ['label' => 'Hero & Tentang Kami', 'route' => 'admin.landing.edit', 'match' => 'admin.landing.*', 'icon' => 'layout'],

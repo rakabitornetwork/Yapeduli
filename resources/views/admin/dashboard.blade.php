@@ -43,6 +43,14 @@
         </div>
     </section>
 
+    <x-admin.card title="Statistik Pengunjung" description="Kunjungan ke landing page" class="mt-8 min-w-0">
+        <x-admin.visit-summary :summary="$visitorSummary" />
+        <x-admin.visit-chart :daily="$dailyVisitors" class="mt-6" />
+        <a href="{{ route('admin.visits.index') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:underline">
+            Lihat rincian IP, OS, dan browser <x-icon name="arrow-right" class="size-4" />
+        </a>
+    </x-admin.card>
+
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
         <x-admin.card title="Pesan Terbaru" class="min-w-0">
             @forelse ($latestMessages as $message)

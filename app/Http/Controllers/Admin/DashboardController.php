@@ -10,11 +10,12 @@ use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Program;
 use App\Models\TeamMember;
+use App\Support\VisitorStatistics;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(VisitorStatistics $statistics): View
     {
         return view('admin.dashboard', [
             'counts' => [
@@ -26,6 +27,8 @@ class DashboardController extends Controller
                 'partners' => Partner::query()->count(),
                 'unread_messages' => ContactMessage::query()->unread()->count(),
             ],
+            'visitorSummary' => $statistics->summary(),
+            'dailyVisitors' => $statistics->daily(14),
             'latestMessages' => ContactMessage::query()->latest()->limit(5)->get(),
             'latestPosts' => Post::query()->latest()->limit(5)->get(),
         ]);

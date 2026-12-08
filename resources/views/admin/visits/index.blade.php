@@ -1,0 +1,60 @@
+<x-layouts.admin title="Statistik Pengunjung">
+    <x-admin.page-header title="Statistik Pengunjung" description="Kunjungan ke landing page. Bot dan admin yang sedang login tidak dihitung." />
+
+    <x-admin.card>
+        <x-admin.visit-summary :summary="$summary" />
+        <x-admin.visit-chart :daily="$daily" class="mt-6" />
+    </x-admin.card>
+
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        @foreach ($breakdowns as $title => $items)
+            <x-admin.card :title="$title" description="30 hari terakhir" class="min-w-0">
+                @forelse ($items as $name => $total)
+                    <div class="mb-3 last:mb-0">
+                        <div class="flex justify-between gap-3 text-sm">
+                            <span class="truncate font-medium text-forest-900">{{ $name }}</span>
+                            <span class="shrink-0 text-earth-600">{{ $total }}</span>
+                        </div>
+                        <div class="mt-1 h-1.5 rounded-full bg-earth-100">
+                            <div class="h-full rounded-full bg-forest-600" style="width: {{ $total / $items->max() * 100 }}%"></div>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-sm text-earth-600">Belum ada data.</p>
+                @endforelse
+            </x-admin.card>
+        @endforeach
+    </div>
+
+    <x-admin.card title="Rincian Kunjungan" description="Waktu dalam WIB. Data lebih dari {{ \App\Models\Visit::RETENTION_MONTHS }} bulan dihapus otomatis." class="mt-6 min-w-0">
+        @if ($visits->isEmpty())
+            <p class="text-sm text-earth-600">Belum ada kunjungan tercatat.</p>
+        @else
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                    <thead class="border-b border-earth-200 text-xs text-earth-600 uppercase">
+                        <tr>
+                            @foreach (['Waktu', 'Alamat IP', 'Sistem Operasi', 'Browser', 'Perangkat', 'Bahasa', 'Sumber'] as $heading)
+                                <th scope="col" class="py-2 pr-5 font-semibold">{{ $heading }}</th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-earth-100">
+                        @foreach ($visits as $visit)
+                            <tr title="{{ $visit->user_agent }}">
+                                <td class="py-2.5 pr-5">{{ $visit->created_at->timezone(\App\Models\Visit::TIMEZONE)->translatedFormat('d M Y, H:i') }}</td>
+                                <td class="py-2.5 pr-5 font-mono text-forest-900">{{ $visit->ip_address }}</td>
+                                <td class="py-2.5 pr-5">{{ $visit->os }}</td>
+                                <td class="py-2.5 pr-5">{{ $visit->browser }}</td>
+                                <td class="py-2.5 pr-5">{{ $visit->device }}</td>
+                                <td class="py-2.5 pr-5">{{ $visit->language ?? '—' }}</td>
+                                <td class="max-w-56 truncate py-2.5 pr-5" title="{{ $visit->referrer }}">{{ $visit->referrer_host ?? 'Langsung' }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4">{{ $visits->links() }}</div>
+        @endif
+    </x-admin.card>
+</x-layouts.admin>

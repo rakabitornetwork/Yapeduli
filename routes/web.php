@@ -5,9 +5,10 @@ use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Middleware\RecordVisit;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', HomeController::class)->middleware(RecordVisit::class)->name('home');
 Route::get('/program/{program}', [ProgramController::class, 'show'])->name('programs.show');
 Route::get('/berita', [PostController::class, 'index'])->name('posts.index');
 Route::get('/berita/{post}', [PostController::class, 'show'])->name('posts.show');
@@ -30,6 +31,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('landing', [Admin\LandingSectionController::class, 'edit'])->name('landing.edit');
         Route::put('landing', [Admin\LandingSectionController::class, 'update'])->name('landing.update');
+
+        Route::get('pengunjung', [Admin\VisitController::class, 'index'])->name('visits.index');
 
         Route::resource('statistics', Admin\StatisticController::class)->except('show');
         Route::resource('programs', Admin\ProgramController::class)->except('show');

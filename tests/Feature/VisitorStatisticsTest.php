@@ -1,0 +1,70 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use App\Models\Visit;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class VisitorStatisticsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const ANDROID_CHROME = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36';
+
+    #[DataProvider('browserProvider')]
+    public function test_landing_page_visit_records_device_os_and_browser(string $userAgent, string $device, string $os, string $browser): void
+    {
+        $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.7'])
+            ->withHeaders(['User-Agent' => $userAgent, 'Referer' => 'https://www.google.com/search', 'Accept-Language' => 'id-ID,id;q=0.9'])
+            ->get('/')
+            ->assertOk();
+
+        $this->assertDatabaseHas('visits', [
+            'ip_address' => '203.0.113.7',
+            'device' => $device,
+            'os' => $os,
+            'browser' => $browser,
+            'referrer_host' => 'www.google.com',
+            'language' => 'id-ID',
+        ]);
+    }
+
+    /**
+     * @return array<string, array{string, string, string, string}>
+     */
+    public static function browserProvider(): array
+    {
+        return [
+            'Android Chrome' => [self::ANDROID_CHROME, 'Ponsel', 'Android', 'Chrome'],
+            'iPhone Safari' => ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1', 'Ponsel', 'iOS 18', 'Safari'],
+            'Windows Edge' => ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0', 'Komputer', 'Windows 10/11', 'Edge'],
+        ];
+    }
+
+    public function test_bots_prefetches_and_admins_are_not_counted(): void
+    {
+        $this->withHeader('User-Agent', 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)')->get('/');
+        $this->withHeaders(['User-Agent' => self::ANDROID_CHROME, 'Sec-Purpose' => 'prefetch'])->get('/');
+        $this->flushHeaders()->actingAs(User::factory()->create())->withHeader('User-Agent', self::ANDROID_CHROME)->get('/');
+
+        $this->assertDatabaseCount('visits', 0);
+    }
+
+    public function test_visit_statistics_page_counts_repeat_views_as_one_visitor(): void
+    {
+        Visit::factory()->count(2)->create(['visitor_hash' => 'same-visitor', 'ip_address' => '203.0.113.7']);
+
+        $response = $this->actingAs(User::factory()->create())->get(route('admin.visits.index'));
+
+        $response->assertOk()->assertSee('203.0.113.7');
+        $this->assertSame(['label' => 'Hari Ini', 'views' => 2, 'visitors' => 1], $response->viewData('summary')['today']);
+    }
+
+    public function test_guests_cannot_see_visitor_details(): void
+    {
+        $this->get(route('admin.visits.index'))->assertRedirect(route('admin.login'));
+    }
+}

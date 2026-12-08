@@ -6,6 +6,15 @@
         <x-admin.visit-chart :daily="$daily" class="mt-6" />
     </x-admin.card>
 
+    @php
+        $barColors = [
+            'Sistem Operasi' => 'bg-forest-600',
+            'Browser' => 'bg-sea-500',
+            'Perangkat' => 'bg-sun-500',
+            'Sumber Kunjungan' => 'bg-[#7c6fd6]',
+        ];
+    @endphp
+
     <div class="mt-6 grid gap-6 sm:grid-cols-2">
         @foreach ($breakdowns as $title => $items)
             <x-admin.card :title="$title" description="30 hari terakhir" class="min-w-0">
@@ -16,7 +25,7 @@
                             <span class="shrink-0 text-earth-600">{{ $total }}</span>
                         </div>
                         <div class="mt-1 h-1.5 rounded-full bg-earth-100">
-                            <div class="h-full rounded-full bg-forest-600" style="width: {{ $total / $items->max() * 100 }}%"></div>
+                            <div class="h-full rounded-full {{ $barColors[$title] }}" style="width: {{ $total / $items->max() * 100 }}%"></div>
                         </div>
                     </div>
                 @empty

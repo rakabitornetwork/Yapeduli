@@ -7,6 +7,7 @@
     </x-admin.card>
 
     @php
+        $iconTypes = ['Sistem Operasi' => 'os', 'Browser' => 'browser', 'Perangkat' => 'device', 'Sumber Kunjungan' => 'source'];
         $barColors = [
             'Sistem Operasi' => 'bg-forest-600',
             'Browser' => 'bg-sea-500',
@@ -21,7 +22,10 @@
                 @forelse ($items as $name => $total)
                     <div class="mb-3 last:mb-0">
                         <div class="flex justify-between gap-3 text-sm">
-                            <span class="truncate font-medium text-forest-900">{{ $name }}</span>
+                            <span class="flex min-w-0 items-center gap-2 font-medium text-forest-900">
+                                <x-admin.visit-icon :type="$iconTypes[$title]" :value="$name" />
+                                <span class="truncate">{{ $name }}</span>
+                            </span>
                             <span class="shrink-0 text-earth-600">{{ $total }}</span>
                         </div>
                         <div class="mt-1 h-1.5 rounded-full bg-earth-100">
@@ -53,11 +57,17 @@
                             <tr title="{{ $visit->user_agent }}">
                                 <td class="py-2.5 pr-5">{{ $visit->created_at->timezone(\App\Models\Visit::TIMEZONE)->translatedFormat('d M Y, H:i') }}</td>
                                 <td class="py-2.5 pr-5 font-mono text-forest-900">{{ $visit->ip_address }}</td>
-                                <td class="py-2.5 pr-5">{{ $visit->os }}</td>
-                                <td class="py-2.5 pr-5">{{ $visit->browser }}</td>
-                                <td class="py-2.5 pr-5">{{ $visit->device }}</td>
+                                <td class="py-2.5 pr-5">
+                                    <span class="flex items-center gap-2"><x-admin.visit-icon type="os" :value="$visit->os" />{{ $visit->os }}</span>
+                                </td>
+                                <td class="py-2.5 pr-5">
+                                    <span class="flex items-center gap-2"><x-admin.visit-icon type="browser" :value="$visit->browser" />{{ $visit->browser }}</span>
+                                </td>
+                                <td class="py-2.5 pr-5">
+                                    <span class="flex items-center gap-2"><x-admin.visit-icon type="device" :value="$visit->device" />{{ $visit->device }}</span>
+                                </td>
                                 <td class="py-2.5 pr-5">{{ $visit->language ?? '—' }}</td>
-                                <td class="max-w-56 truncate py-2.5 pr-5" title="{{ $visit->referrer }}">{{ $visit->referrer_host ?? 'Langsung' }}</td>
+                                <td class="max-w-56 truncate py-2.5 pr-5" title="{{ $visit->referrer }}"><span class="flex items-center gap-2"><x-admin.visit-icon type="source" :value="(string) $visit->referrer_host" />{{ $visit->referrer_host ?? 'Langsung' }}</span></td>
                             </tr>
                         @endforeach
                     </tbody>

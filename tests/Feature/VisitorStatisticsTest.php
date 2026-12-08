@@ -111,6 +111,19 @@ class VisitorStatisticsTest extends TestCase
         $this->get('/')->assertDontSee('Pengunjung hari ini');
     }
 
+    public function test_visit_statistics_page_shows_matching_icons(): void
+    {
+        Visit::factory()->create(['os' => 'Windows 10/11', 'browser' => 'Edge', 'referrer_host' => 'www.google.co.id']);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.visits.index'))
+            ->assertSee(['images/brands/windows.svg', 'images/brands/edge.svg', 'images/brands/google.svg']);
+
+        foreach (['windows.svg', 'edge.svg', 'google.svg'] as $logo) {
+            $this->assertFileExists(public_path('images/brands/'.$logo));
+        }
+    }
+
     public function test_guests_cannot_see_visitor_details(): void
     {
         $this->get(route('admin.visits.index'))->assertRedirect(route('admin.login'));

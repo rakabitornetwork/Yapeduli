@@ -64,14 +64,16 @@ class VisitorStatisticsTest extends TestCase
         $this->assertSame(['label' => 'Hari Ini', 'views' => 2, 'visitors' => 1], $response->viewData('summary')['today']);
     }
 
-    public function test_landing_page_counter_includes_the_current_visitor_without_showing_details(): void
+    public function test_landing_page_counter_shows_only_the_current_visitors_own_ip(): void
     {
+        Visit::factory()->create(['ip_address' => '198.51.100.9']);
+
         $response = $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.7'])
             ->withHeader('User-Agent', self::ANDROID_CHROME)
             ->get('/');
 
-        $response->assertOk()->assertSee('Pengunjung hari ini')->assertDontSee('203.0.113.7');
-        $this->assertSame(1, $response->viewData('visitorCounter')['today']['visitors']);
+        $response->assertOk()->assertSee('203.0.113.7')->assertDontSee('198.51.100.9')->assertDontSee('12 bulan terakhir');
+        $this->assertSame(2, $response->viewData('visitorCounter')['today']);
     }
 
     public function test_landing_page_counter_is_shown_before_any_visit_is_counted(): void

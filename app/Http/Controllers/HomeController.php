@@ -53,7 +53,10 @@ class HomeController extends Controller
             'teamMembers' => $this->whenVisible('team', fn () => TeamMember::query()->visible()->get()->groupBy('group')),
             'partners' => $this->whenVisible('partners', fn () => Partner::query()->visible()->get()),
             'showContact' => Setting::isSectionVisible('contact'),
-            'visitorCounter' => Setting::isSectionVisible('visitor_counter') ? $statistics->summary() : null,
+            'visitorCounter' => Setting::isSectionVisible('visitor_counter') ? [
+                'today' => $statistics->daily(1)->first()['visitors'],
+                'ip' => request()->ip(),
+            ] : null,
         ]);
     }
 

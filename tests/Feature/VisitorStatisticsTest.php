@@ -64,21 +64,23 @@ class VisitorStatisticsTest extends TestCase
         $this->assertSame(['label' => 'Hari Ini', 'views' => 2, 'visitors' => 1], $response->viewData('summary')['today']);
     }
 
-    public function test_landing_page_shows_visitor_count_without_visitor_details(): void
+    public function test_landing_page_counter_includes_the_current_visitor_without_showing_details(): void
     {
-        Visit::factory()->create(['ip_address' => '203.0.113.7']);
+        $response = $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.7'])
+            ->withHeader('User-Agent', self::ANDROID_CHROME)
+            ->get('/');
 
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('Pengunjung hari ini')
-            ->assertDontSee('203.0.113.7');
+        $response->assertOk()->assertSee('Pengunjung hari ini')->assertDontSee('203.0.113.7');
+        $this->assertSame(1, $response->viewData('visitorCounter')['today']['visitors']);
     }
 
-    public function test_landing_page_hides_the_counter_when_empty_or_switched_off(): void
+    public function test_landing_page_counter_is_shown_before_any_visit_is_counted(): void
     {
-        $this->get('/')->assertDontSee('Pengunjung hari ini');
+        $this->actingAs(User::factory()->create())->get('/')->assertSee('Pengunjung hari ini');
+    }
 
-        Visit::factory()->create();
+    public function test_landing_page_hides_the_counter_when_switched_off(): void
+    {
         Setting::putMany(['section_visitor_counter_visible' => '0']);
 
         $this->get('/')->assertDontSee('Pengunjung hari ini');

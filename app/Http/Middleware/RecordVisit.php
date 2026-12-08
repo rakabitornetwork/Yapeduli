@@ -19,19 +19,21 @@ class RecordVisit
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $this->record($request);
+
         return $next($request);
     }
 
     /**
-     * Record the visit after the page has been sent, so visitors never wait for it.
+     * Record the visit before the page is built, so its counter includes the current visitor.
      * Bots, link prefetches and signed-in admins are not counted.
      */
-    public function terminate(Request $request, Response $response): void
+    private function record(Request $request): void
     {
         $userAgent = new UserAgent((string) $request->userAgent());
         $isPrefetch = str_contains($request->header('Sec-Purpose', $request->header('Purpose', '')), 'prefetch');
 
-        if (! $request->isMethod('GET') || ! $response->isSuccessful() || $request->user() || $isPrefetch || $userAgent->isBot()) {
+        if (! $request->isMethod('GET') || $request->user() || $isPrefetch || $userAgent->isBot()) {
             return;
         }
 

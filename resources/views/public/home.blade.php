@@ -29,7 +29,7 @@
         @include('public.sections.contact')
     @endif
 
-    @if ($visitorCounter && $visitorCounter['all']['visitors'] > 0)
+    @if ($visitorCounter)
         <x-slot:footerExtra>
             <div class="relative border-t border-white/10">
                 <dl class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-5 text-sm text-forest-300 sm:px-6 lg:px-8">

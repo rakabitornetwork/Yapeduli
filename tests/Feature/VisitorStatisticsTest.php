@@ -41,6 +41,9 @@ class VisitorStatisticsTest extends TestCase
         return [
             'Android Chrome' => [self::ANDROID_CHROME, 'Ponsel', 'Android', 'Chrome'],
             'iPhone Safari' => ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1', 'Ponsel', 'iOS 18', 'Safari'],
+            'Ubuntu Firefox' => ['Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0', 'Komputer', 'Ubuntu', 'Firefox'],
+            'Fedora Firefox' => ['Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0', 'Komputer', 'Fedora', 'Firefox'],
+            'Linux Chrome without a distribution' => ['Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36', 'Komputer', 'Linux', 'Chrome'],
             'Windows Edge' => ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0', 'Komputer', 'Windows 10/11', 'Edge'],
         ];
     }

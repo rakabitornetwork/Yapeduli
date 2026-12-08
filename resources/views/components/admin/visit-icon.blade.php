@@ -7,6 +7,7 @@
             str_starts_with($value, 'iOS'), str_starts_with($value, 'iPadOS'), $value === 'macOS' => 'apple.svg',
             str_starts_with($value, 'Windows') => 'windows.svg',
             $value === 'Linux' => 'linux.svg',
+            in_array($value, ['Ubuntu', 'Debian', 'Fedora', 'Linux Mint', 'Arch Linux', 'openSUSE', 'Red Hat', 'CentOS', 'Manjaro', 'Kali Linux'], true) => Str::slug($value).'.svg',
             $value === 'ChromeOS' => 'chrome.svg',
             default => null,
         },

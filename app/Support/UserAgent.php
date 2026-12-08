@@ -25,6 +25,23 @@ class UserAgent
         'Safari' => '/Safari\//',
     ];
 
+    /**
+     * Distributions that some browsers (mostly Firefox) name; Chrome only ever says "Linux".
+     * Ordered so that derivatives which also name their parent match first.
+     */
+    private const LINUX_DISTRIBUTIONS = [
+        'Linux Mint' => '/Linux Mint|\bMint\//i',
+        'Kali Linux' => '/\bKali\b/i',
+        'Manjaro' => '/\bManjaro\b/i',
+        'Ubuntu' => '/Ubuntu/i',
+        'Debian' => '/\bDebian\b/i',
+        'Fedora' => '/\bFedora\b/i',
+        'CentOS' => '/\bCentOS\b/i',
+        'Red Hat' => '/Red Hat/i',
+        'openSUSE' => '/SUSE/i',
+        'Arch Linux' => '/\bArch ?Linux\b/i',
+    ];
+
     public function __construct(private readonly string $value) {}
 
     public function isBot(): bool
@@ -55,9 +72,14 @@ class UserAgent
             str_contains($this->value, 'Windows') => 'Windows',
             str_contains($this->value, 'Mac OS X') => 'macOS',
             str_contains($this->value, 'CrOS') => 'ChromeOS',
-            str_contains($this->value, 'Linux') => 'Linux',
+            str_contains($this->value, 'Linux') => $this->linuxDistribution(),
             default => 'Lainnya',
         };
+    }
+
+    private function linuxDistribution(): string
+    {
+        return collect(self::LINUX_DISTRIBUTIONS)->search(fn (string $pattern): bool => Str::isMatch($pattern, $this->value)) ?: 'Linux';
     }
 
     public function browser(): string
